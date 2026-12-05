@@ -268,6 +268,23 @@ EXACT_REPLACEMENTS = [
     ("المغذيات حوالي ٠٧٪", "المغذيات حوالي ٧٠٪"),
     ("المعدّل الأيضيّ: -٥١٪", "المعدّل الأيضيّ: -١٥٪"),
     ("عند الاستيقاظ: ٥٦٪", "عند الاستيقاظ: ٦٥٪"),
+    # --- Strict Canonical Glossary Unification (docs/BILINGUAL-GLOSSARY.md) ---
+    ("الكتاب المقدّس", "السِّفر"),
+    ("الكتاب المقدس", "السِّفر"),
+    ("الخلية المحايدة", "الخلية العَدِلة"),
+    ("الخلايا المحايدة", "الخلايا العَدِلة"),
+    ("المضادّ الجسمي", "الجسم المضاد"),
+    ("المضاد الجسمي", "الجسم المضاد"),
+    ("جلوكوز", "غلوكوز"),
+    ("هيموجلوبين", "هيموغلوبين"),
+    # --- BiDi-reversed leading-zero Eastern Arabic integers (e.g. ٠٢١ -> ١٢٠ days!) ---
+    ("٠٢١", "١٢٠"),
+    ("٠٠٢", "٢٠٠"),
+    ("٠٠٤", "٤٠٠"),
+    ("٠٠٨", "٨٠٠"),
+    ("٠٥٨", "٨٥٠"),
+    ("٠٣٢", "٢٣٠"),
+    ("٠٣٣", "٣٣٠"),
 ]
 
 
@@ -341,8 +358,10 @@ def clean_text_node(text: str, in_dopamine_ch: bool = False) -> str:
         s = flip_reversed_pair(s, "(", ")")
         s = flip_reversed_pair(s, "«", "»")
 
-    # 6c. Fix BiDi-flipped Western percentages `%15` -> `15%`
+    # 6c. Fix BiDi-flipped Western percentages `%15` -> `15%`, standalone `الحمي`, and reversed punctuation spacing
     s = re.sub(r"%(\d+(?:\.\d+)?)", r"\1%", s)
+    s = re.sub(r"\bالحمي\b", "الحُمّى", s)
+    s = re.sub(r"\s+([:،.])([\u0621-\u064A])", r"\1 \2", s)
 
     # 7. Fix genuinely reversed brackets `]text[` -> `[text]` (stack-safe: never touches `[a] [b]`)
     if "]" in s and "[" in s:

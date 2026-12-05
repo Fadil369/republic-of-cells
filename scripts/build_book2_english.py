@@ -86,9 +86,20 @@ def clean_range(pages: dict[int, str], start: int, end: int) -> str:
                 s = s[2:]
             lines.append(s)
         j = "\n".join(lines)
+        j = re.sub(r"([a-z]{3,})-\s+([a-z]{3,})", r"\1\2", j)
         j = j.replace("Forty-seven genes", "Thirty-seven genes").replace("47 genes", "37 genes")
         j = j.replace("37 trillion", "30 trillion").replace("thirty-seven trillion", "thirty trillion")
         j = j.replace("THE APocrypha", "THE APOCRYPHA").replace("”", '"').replace("“", '"')
+        j = j.replace(
+            "Citizens of the Republic. This is the Spokesperson.",
+            "[BROADCAST · SYSTEM TELEMETRY · SECTOR 4-SOUTH]",
+        )
+        j = re.sub(
+            r"[^.\n]*composed of organs,\s*composed of tissues,\s*composed of cells,\s*composed of us\.",
+            "Border Report — Palm, Outer Wall. Pressure detected along the eastern ridge. Temperature: thirty-six point eight — matching our own, down to the decimal, yet originating from beyond the skin. We have no category for a border that touches another border and does not invade.",
+            j,
+            flags=re.S,
+        )
         j = re.sub(r"\n{3,}", "\n\n", j).strip()
         if j:
             chunks.append(j)

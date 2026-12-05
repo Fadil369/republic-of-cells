@@ -67,7 +67,13 @@ def audit_book1_arabic() -> int:
         ("Mistranslation: البورصة (Stock Exchange)", r"بورصة"),
         ("Bare O instead of O₂", r"(?:الحمولة|جزيء):\s*O\b|جزيء O لكل"),
         ("Reversed Arabic decimals (٧٫٨٩/٢٫٩٩/٠٤.٢/٩٣.٥)", r"٧٫٨٩٪|٢٫٩٩٪|٠٤\.٢|٩٣\.٥|٣٫٠ ثانية"),
+        ("Reversed Eastern Arabic integers (٠٢١/٠٠٢/٠٠٤)", r"٠٢١|٠٠٢|٠٠٤|٠٠٨|٠٥٨|٠٣٢|٠٣٣"),
         ("Flipped Western %N", r"%[0-9]+(?:\.[0-9]+)?"),
+        ("Glossary drift: الكتاب المقدس (use السِّفر)", r"الكتاب المقدس|الكتاب المقدّس"),
+        ("Glossary drift: الخلية المحايدة (use العَدِلة)", r"الخلية المحايدة|الخلايا المحايدة"),
+        ("Glossary drift: المضاد الجسمي (use الجسم المضاد)", r"المضادّ?\s+الجسمي"),
+        ("Glossary drift: جلوكوز / هيموجلوبين (use غ)", r"جلوكوز|هيموجلوبين"),
+        ("Standalone الحمي (missing shadda/alif maqsura)", r"\bالحمي\b"),
     ]
     failures = run_regex_gates("Book 1 Arabic HTML", text, gates)
 
@@ -112,11 +118,14 @@ def audit_book1_english() -> int:
         ("Leaked Arabic Translation header", r"Arabic Translation\s*[—\-]"),
         ("Garbled Arabic mojibake", r"۰لﺍ"),
         ("Casing bug: THE APocrypha", r"THE APocrypha"),
+        ("Raw markdown artifacts", r"\*\*|```|- \[x\]|- \[ \]"),
         ("Science error: 47 meters blood vessels", r"(?:forty-seven|47) meters of blood vessels"),
         ("Science error: 47 mtDNA genes", r"(?:Forty-seven|forty-seven|47) genes"),
         ("Science error: 12u first-phase insulin", r"First-phase insulin pulse:\s*12 units"),
+        ("Science error: colonic Vitamin B12", r"Vitamin B12: 2\.4"),
         ("Population drift: 37 trillion", r"(?:37|thirty-seven|Thirty-seven) trillion"),
         ("Allergy error: NON-NUCLEATED pollen", r"NON-NUCLEATED"),
+        ("Protect-the-Gap breach: Spokesperson addressing cells", r"Citizens of the Republic\. This is the Spokesperson"),
     ]
     failures = run_regex_gates("Book 1 English HTML", text, gates)
     assert "The Silence · II" in raw, "Silence II not restored in Book 1 English!"
@@ -139,6 +148,7 @@ def audit_book2_arabic() -> int:
         ("Typo loanword: أبويتوسيس", r"أبويتوسيس"),
         ("Non-literary loanword: نورون", r"نورون"),
         ("Garbled CRISPR OCR", r"1151©|\+2611521|2\.5218"),
+        ("Book 2 OCR typos (شيع/لحياة/لحروب/ظننث/فجاور)", r"(?<!\w)(?:في لبدء|ظننث|ظنئاه|شيع|ساحكى|لحروب|لجندي|لحياة|فجاور)(?!\w)"),
     ]
     failures = run_regex_gates("Book 2 Arabic HTML", text, gates)
     assert "حالة حرب" in raw and "إلّا بإذنٍ خطّيٍّ" in raw and "سرقة السكّان القدامى" in raw
@@ -158,6 +168,8 @@ def audit_book2_english() -> int:
         ("Science error: 47 mtDNA genes", r"(?:Forty-seven|forty-seven|47) genes"),
         ("Population drift: 37 trillion", r"(?:37|thirty-seven|Thirty-seven) trillion"),
         ("Casing bug: THE APocrypha", r"THE APocrypha"),
+        ("Protect-the-Gap breach: Spokesperson addressing cells", r"Citizens of the Republic\. This is the Spokesperson"),
+        ("Protect-the-Gap breach: Second Body organ lecture", r"composed of organs, composed of tissues"),
     ]
     failures = run_regex_gates("Book 2 English HTML", text, gates)
     assert "The Heist of the Ancient Residents" in raw and "The Age of Machines" in raw

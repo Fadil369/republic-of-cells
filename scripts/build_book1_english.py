@@ -109,6 +109,14 @@ def clean_page_text(txt: str, in_dopamine: bool = False) -> str:
         lines.append(s)
 
     joined = "\n".join(lines)
+    # Strip raw markdown artifacts (** / ## / ``` / - [x])
+    joined = re.sub(r"\*\*([^*]+)\*\*", r"\1", joined)
+    joined = re.sub(r"^#{1,4}\s+", "", joined, flags=re.M)
+    joined = joined.replace("```", "")
+    joined = re.sub(r"-\s*\[[xX]\]", "☑", joined)
+    joined = re.sub(r"-\s*\[\s\]", "☐", joined)
+    # Rejoin PDF soft hyphen-space breaks (`extra- ordinary` -> `extraordinary`)
+    joined = re.sub(r"([a-z]{3,})-\s+([a-z]{3,})", r"\1\2", joined)
     # Apply scientific & editorial fixes (including across PDF soft line-breaks)
     joined = re.sub(r"\bthirty-seven\s+trillion\b", "thirty trillion", joined)
     joined = re.sub(r"\bThirty-seven\s+trillion\b", "Thirty trillion", joined)
@@ -116,6 +124,16 @@ def clean_page_text(txt: str, in_dopamine: bool = False) -> str:
     joined = re.sub(r"\bforty-seven\s+meters\s+of\s+blood\s+vessels\b", "nearly twenty thousand kilometers of blood vessels", joined)
     joined = re.sub(r"\bForty-seven\s+genes\b", "Thirty-seven genes", joined)
     joined = re.sub(r"\bforty-seven\s+genes\b", "thirty-seven genes", joined)
+    # Fix colonic B12 scientific error
+    joined = joined.replace(
+        "Vitamin B12: 2.4 mcg/day",
+        "Biotin & Folate (Vitamin B12 synthesized in colon; unabsorbable downstream of ileum — filed under: Unclaimed Tribute)",
+    )
+    # Protect the Gap: remove Spokesperson directly addressing cells in Ch. 7g–7j
+    joined = joined.replace(
+        "Citizens of the Republic. This is the Spokesperson.",
+        "[BROADCAST · SYSTEM TELEMETRY · SECTOR 4-SOUTH]",
+    )
     for old, new in SCI_AND_PROSE_FIXES:
         joined = joined.replace(old, new)
 
