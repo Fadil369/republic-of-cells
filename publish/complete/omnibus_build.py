@@ -328,15 +328,15 @@ def build_omnibus_html(lang: str, markers: bool, folios: dict | None) -> tuple[s
 
         front_matter_html = TM.EN_FRONT_MATTER
         cover_html = """
-<section class="omnibus-cover">
-  <img class="plate-art" src="../covers/omnibus-english-cover.jpg" alt="The Republic of Cells Complete Edition Cover">
-  <div class="omni-medallion" style="top:38.5%;left:50%;width:48mm;">
-    <div class="omni-eyebrow" style="font-size:6.2pt;letter-spacing:1.5px;">THE COMPLETE TRILOGY</div>
-    <h1 style="font-size:15.5pt;">The Republic<br>of Cells</h1>
-    <div class="omni-rule"></div>
-    <div class="omni-vols" style="font-size:7.6pt;">Book Zero · Book One · Book Two</div>
-    <div class="omni-epi" style="font-size:7.2pt;">“Nobody knows the whole story.”</div>
-    <div class="omni-auth" style="font-size:6.8pt;letter-spacing:1px;">DR. MOHAMED EL FADIL, MD</div>
+<section class="omnibus-cover minimal-cover">
+  <div class="min-frame">
+    <div class="min-top-orn">✦</div>
+    <div class="min-center">
+      <h1>The Republic<br>of Cells</h1>
+      <div class="min-rule"></div>
+      <div class="min-epi">“Nobody knows the whole story.”</div>
+    </div>
+    <div class="min-auth">DR. MOHAMED EL FADIL</div>
   </div>
 </section>
 """
@@ -435,15 +435,15 @@ def build_omnibus_html(lang: str, markers: bool, folios: dict | None) -> tuple[s
 
         front_matter_html = TM.AR_FRONT_MATTER
         cover_html = """
-<section class="omnibus-cover">
-  <img class="plate-art" src="../covers/omnibus-arabic-cover.jpg" alt="غلاف الطبعة الكاملة لجمهورية الخلايا">
-  <div class="omni-medallion" style="top:49.5%;left:50%;width:56mm;">
-    <div class="omni-eyebrow">الطبعة الكاملة · الثلاثية</div>
-    <h1>جمهورية الخلايا</h1>
-    <div class="omni-rule"></div>
-    <div class="omni-vols">الكتاب صفر · الكتاب الأول · الكتاب الثاني</div>
-    <div class="omni-epi">«لا أحد يعرف الحكاية كاملة.»</div>
-    <div class="omni-auth">د. محمد الفاضل</div>
+<section class="omnibus-cover minimal-cover">
+  <div class="min-frame">
+    <div class="min-top-orn">✦</div>
+    <div class="min-center">
+      <h1>جمهورية الخلايا</h1>
+      <div class="min-rule"></div>
+      <div class="min-epi">«لا أحد يعرف الحكاية كاملة.»</div>
+    </div>
+    <div class="min-auth">د. محمد الفاضل</div>
   </div>
 </section>
 """
@@ -512,6 +512,63 @@ body {{
   overflow: hidden;
   page-break-after: always;
   break-after: page;
+}}
+.minimal-cover {{
+  background: radial-gradient(ellipse at 50% 42%, #faf6ee 0%, #f4ede0 68%, #ede3cf 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11mm;
+}}
+.min-frame {{
+  width: 100%;
+  height: 100%;
+  border: 0.6pt solid #c4a35a;
+  outline: 0.4pt solid rgba(196, 163, 90, 0.45);
+  outline-offset: -2.4mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 20mm 14mm 22mm 14mm;
+}}
+.min-top-orn {{
+  color: #c4a35a;
+  font-size: 11pt;
+  opacity: 0.85;
+}}
+.min-center {{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -6mm;
+}}
+.minimal-cover h1 {{
+  font-size: {"40pt" if ar else "31pt"};
+  line-height: {"1.32" if ar else "1.18"};
+  color: #7f1717;
+  font-weight: normal;
+  letter-spacing: {"0" if ar else "0.8px"};
+  margin: 0;
+}}
+.min-rule {{
+  width: 22mm;
+  height: 0.65pt;
+  background: #c4a35a;
+  margin: {"9mm" if ar else "8mm"} auto {"6mm" if ar else "6mm"} auto;
+}}
+.min-epi {{
+  font-size: {"10.5pt" if ar else "9pt"};
+  font-style: {"normal" if ar else "italic"};
+  color: #6b5e4c;
+  letter-spacing: {"0" if ar else "0.3px"};
+}}
+.min-auth {{
+  font-size: {"13pt" if ar else "9.5pt"};
+  letter-spacing: {"0" if ar else "2.4px"};
+  color: #241d16;
+  font-weight: normal;
 }}
 .plate-art {{
   position: absolute;

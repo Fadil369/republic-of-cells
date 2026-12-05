@@ -59,6 +59,63 @@ body {
   page-break-after: always;
   break-after: page;
 }
+.minimal-cover {
+  background: radial-gradient(ellipse at 50% 42%, #faf6ee 0%, #f4ede0 68%, #ede3cf 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11mm;
+}
+.min-frame {
+  width: 100%;
+  height: 100%;
+  border: 0.6pt solid #c4a35a;
+  outline: 0.4pt solid rgba(196, 163, 90, 0.45);
+  outline-offset: -2.4mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 20mm 14mm 22mm 14mm;
+}
+.min-top-orn {
+  color: #c4a35a;
+  font-size: 11pt;
+  opacity: 0.85;
+}
+.min-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -6mm;
+}
+.minimal-cover h1 {
+  font-size: 40pt;
+  line-height: 1.32;
+  color: #7f1717;
+  font-weight: normal;
+  letter-spacing: 0;
+  margin: 0;
+}
+.min-rule {
+  width: 22mm;
+  height: 0.65pt;
+  background: #c4a35a;
+  margin: 9mm auto 6mm auto;
+}
+.min-epi {
+  font-size: 10.5pt;
+  font-style: normal;
+  color: #6b5e4c;
+  letter-spacing: 0;
+}
+.min-auth {
+  font-size: 13pt;
+  letter-spacing: 0;
+  color: #241d16;
+  font-weight: normal;
+}
 .plate-art {
   position: absolute;
   top: -0.5mm;
@@ -233,15 +290,15 @@ p.lead::first-letter { float: left; font-size: 28pt; line-height: 0.84; padding-
 </style></head>
 <body>
 
-<section class="omnibus-cover">
-  <img class="plate-art" src="../covers/omnibus-arabic-cover.jpg" alt="غلاف الطبعة الكاملة لجمهورية الخلايا">
-  <div class="omni-medallion" style="top:49.5%;left:50%;width:56mm;">
-    <div class="omni-eyebrow">الطبعة الكاملة · الثلاثية</div>
-    <h1>جمهورية الخلايا</h1>
-    <div class="omni-rule"></div>
-    <div class="omni-vols">الكتاب صفر · الكتاب الأول · الكتاب الثاني</div>
-    <div class="omni-epi">«لا أحد يعرف الحكاية كاملة.»</div>
-    <div class="omni-auth">د. محمد الفاضل</div>
+<section class="omnibus-cover minimal-cover">
+  <div class="min-frame">
+    <div class="min-top-orn">✦</div>
+    <div class="min-center">
+      <h1>جمهورية الخلايا</h1>
+      <div class="min-rule"></div>
+      <div class="min-epi">«لا أحد يعرف الحكاية كاملة.»</div>
+    </div>
+    <div class="min-auth">د. محمد الفاضل</div>
   </div>
 </section>
 
