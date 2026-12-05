@@ -161,6 +161,75 @@ p.lead::first-letter { float: left; font-size: 28pt; line-height: 0.84; padding-
   align-items: center;
   text-align: center;
 }
+
+
+.copyright-page, .dedication-page, .epigraph-front, .colophon-page {
+  page-break-before: always;
+  page-break-after: always;
+  min-height: 162mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10mm 4mm;
+}
+.cp-block { max-width: 104mm; font-size: 9.2pt; line-height: 1.75; color: #4a4236; }
+.cp-block p { text-align: center; text-indent: 0; margin: 0 0 6px 0; }
+.cp-title { font-size: 11pt; color: #8b1a1a; }
+.cp-space { margin-top: 12px !important; }
+.cp-quote { margin-top: 16px !important; color: #8a7a52; font-style: italic; }
+.ded-ornament { color: #c4a35a; font-size: 13pt; letter-spacing: 6px; margin-bottom: 14px; }
+.ded-text { max-width: 96mm; text-align: center !important; text-indent: 0 !important; font-style: italic; font-size: 11pt; line-height: 2; color: #2b241c; }
+.epi-quote { max-width: 96mm; font-size: 12pt; line-height: 1.95; color: #8b1a1a; font-style: italic; margin-bottom: 12px; }
+.epi-attr { font-size: 9pt; color: #8a7a52; letter-spacing: 0.5px; }
+.voices-note, .back-chapter { page-break-before: always; }
+.voice-card {
+  background: #efe7d5;
+  border: 0.5pt solid #c4a35a;
+  padding: 8px 12px;
+  margin: 9px 0;
+  break-inside: avoid;
+}
+.voice-name { color: #8b1a1a; font-weight: bold; font-size: 10pt; margin-bottom: 3px; }
+.voice-card p { margin: 0; text-indent: 0; font-size: 9.6pt; line-height: 1.65; }
+.cast-grid { display: block; }
+.cast-item {
+  border-bottom: 0.5pt dotted #c4a35a;
+  padding: 5.5px 0;
+  font-size: 9.5pt;
+  line-height: 1.65;
+  break-inside: avoid;
+}
+.cast-item strong { color: #8b1a1a; }
+.sci-list { padding-inline-start: 16px; font-size: 9.4pt; line-height: 1.7; }
+.sci-list li { margin-bottom: 8px; text-align: justify; break-inside: avoid; }
+.author-links {
+  margin-top: 14px;
+  padding: 8px 10px;
+  background: #efe7d5;
+  border-top: 0.6pt solid #c4a35a;
+  border-bottom: 0.6pt solid #c4a35a;
+  text-align: center;
+  font-size: 8.8pt;
+  color: #5c5448;
+  direction: ltr;
+}
+.books-intro { font-style: italic; color: #4a4236; text-indent: 0 !important; margin-bottom: 12px !important; }
+.shelf { margin: 10px 0 12px 0; break-inside: avoid; }
+.shelf-title {
+  color: #8b1a1a;
+  font-weight: bold;
+  font-size: 10pt;
+  border-bottom: 0.6pt solid #c4a35a;
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+.book-list { padding-inline-start: 16px; margin: 0; font-size: 9.2pt; line-height: 1.68; }
+.book-list li { margin-bottom: 5px; text-align: justify; }
+.colo-title { color: #8b1a1a; font-size: 10pt; letter-spacing: 2px; margin-bottom: 12px; }
+.colophon-page p { max-width: 92mm; text-align: center; text-indent: 0; font-size: 9.5pt; color: #4a4236; line-height: 1.85; }
+.colo-year { margin-top: 14px; color: #8a7a52 !important; letter-spacing: 1px; }
 </style></head>
 <body>
 
@@ -176,7 +245,53 @@ p.lead::first-letter { float: left; font-size: 28pt; line-height: 0.84; padding-
   </div>
 </section>
 
-<section class="contents"><h2>المحتويات</h2><a class="toc0" href="#t001"><span class="tl">الكتاب صفر · التأسيس — الخلية الأولى</span><span class="tf">4</span></a><a class="toc1" href="#t002"><span class="tl">استهلال · التعداد: واحد</span><span class="tf">5</span></a><a class="toc1" href="#t003"><span class="tl">الحركة صفر · الانقسام الأوّل والانشقاق الأوّل (الأيام ١–٥)</span><span class="tf">6</span></a><a class="toc1" href="#t004"><span class="tl">الحركة الأولى · المعاهدة الفيروسية والشاطئ الغريب (الأيام ٦–١٤)</span><span class="tf">8</span></a><a class="toc1" href="#t005"><span class="tl">الحركة الثانية · الطيّة الكبرى (الأسبوع الثالث)</span><span class="tf">9</span></a><a class="toc1" href="#t006"><span class="tl">الحركة الثالثة · النبضة الأولى (اليوم الثاني والعشرون)</span><span class="tf">10</span></a><a class="toc1" href="#t007"><span class="tl">الحركة الرابعة · النحتُ بالنار والرحيل (الأسابيع ٥–١٢)</span><span class="tf">12</span></a><a class="toc1" href="#t008"><span class="tl">الحركة الخامسة · الكرسيّ الفارغ والبروفة (الأسابيع ٢٠–٣٨)</span><span class="tf">13</span></a><a class="toc1" href="#t009"><span class="tl">الصمت · ٠ — قبل الكلمة الأولى</span><span class="tf">14</span></a><a class="toc1" href="#t010"><span class="tl">الحركة السادسة · المنفى والنفس الأوّل (اليوم ٢٨٠ — جسر إلى الكتاب الأوّل)</span><span class="tf">15</span></a><a class="toc0" href="#t011"><span class="tl">الكتاب الأول — جمهورية الخلايا</span><span class="tf">18</span></a><a class="toc1" href="#t012"><span class="tl">استهلال · نبضةٌ واحدة</span><span class="tf">20</span></a><a class="toc1" href="#t013"><span class="tl">الحركة الأولى · الاستيقاظ</span><span class="tf">22</span></a><a class="toc1" href="#t014"><span class="tl">الحركة الثانية · النهر</span><span class="tf">80</span></a><a class="toc1" href="#t015"><span class="tl">الحركة الثالثة · الحارس</span><span class="tf">124</span></a><a class="toc1" href="#t016"><span class="tl">الحركة الرابعة · الشرارة</span><span class="tf">186</span></a><a class="toc1" href="#t017"><span class="tl">الحركة الخامسة · الشِّفرة</span><span class="tf">227</span></a><a class="toc1" href="#t018"><span class="tl">الحركة السادسة · الوجه</span><span class="tf">277</span></a><a class="toc1" href="#t019"><span class="tl">الحركة السابعة · الانفصال</span><span class="tf">320</span></a><a class="toc1" href="#t020"><span class="tl">الحركة الثامنة · العودة</span><span class="tf">393</span></a><a class="toc1" href="#t021"><span class="tl">الحركة التاسعة · الصحوة التالية</span><span class="tf">463</span></a><a class="toc0" href="#t022"><span class="tl">الكتاب الثاني — حالة حرب</span><span class="tf">656</span></a><a class="toc1" href="#t023"><span class="tl">استهلال</span><span class="tf">658</span></a><a class="toc1" href="#t024"><span class="tl">العصر الذهبي</span><span class="tf">660</span></a><a class="toc1" href="#t025"><span class="tl">العدو الخفي</span><span class="tf">670</span></a><a class="toc1" href="#t026"><span class="tl">الحرب الأهليّة</span><span class="tf">682</span></a><a class="toc1" href="#t027"><span class="tl">العالم الخارجي</span><span class="tf">691</span></a><a class="toc1" href="#t028"><span class="tl">عصر الآلات</span><span class="tf">700</span></a><a class="toc1" href="#t029"><span class="tl">الحرب الأخيرة</span><span class="tf">710</span></a><a class="toc1" href="#t030"><span class="tl">خاتمة</span><span class="tf">720</span></a><a class="toc1" href="#t031"><span class="tl">سجلّ الشخصيات</span><span class="tf">723</span></a><a class="toc1" href="#t032"><span class="tl">ملحق الحالة · سرقة السكّان القدامى (الأنابيب النانوية)</span><span class="tf">725</span></a></section>
+
+<section class="copyright-page">
+  <div class="cp-block">
+    <p class="cp-title"><strong>جمهورية الخلايا — الطبعة الكاملة (الثلاثية)</strong></p>
+    <p>الكتاب صفر: الخلية الأولى · الكتاب الأول: جمهورية الخلايا · الكتاب الثاني: حالة حرب</p>
+    <p class="cp-space">تأليف: الدكتور محمد الفاضل</p>
+    <p>جميع الحقوق محفوظة © ٢٠٢٦ للدكتور محمد الفاضل.</p>
+    <p>هذا عمل أدبي روائي يستند إلى حقائق علم الأحياء الخلوي والمناعة والجينوم المعاصر. لا يجوز نشر هذا العمل أو نسخه أو تخزينه أو توزيعه بأي وسيلة كانت إلّا بإذنٍ خطّيٍّ مسبق من المؤلف، باستثناء الاقتباسات الموجزة لأغراض النقد والدراسة الأدبية.</p>
+    <p class="cp-space">الطبعة الكاملة الأولى · ٢٠٢٦ · الرياض، المملكة العربية السعودية</p>
+    <p>بوابة المؤلف: fadil369.github.io · المعرّف البحثي ORCID: 0009-0003-7485-3575</p>
+    <p class="cp-quote">«لا أحد يعرف الحكاية كاملة.»</p>
+  </div>
+</section>
+
+<section class="dedication-page">
+  <div class="ded-ornament">✦</div>
+  <p class="ded-text">إلى الثلاثين تريليون مواطنٍ صامت<br>الذين ظلّوا في نوباتِ حراستهم كلّ ليلةٍ وقفتُها في العناية المركّزة،<br>وإلى كلّ مريضٍ انتظرَ يومًا أن يُفتَح ظرف،<br>وإلى الكفِّ التي اشتدّت برفقٍ إلى جوار السرير.</p>
+</section>
+
+<section class="epigraph-front">
+  <div class="epi-quote">«ابدأ من العتمة.<br>ليست عتمةَ غرفة، بل العتمةَ التي سبقت الغُرَف.<br>سبقت العيون.<br>ثمّ — نبضةٌ واحدة.»</div>
+  <div class="epi-attr">— من محفوظات الصمت الأوّل</div>
+</section>
+
+<section class="voices-note">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">مدخلٌ إلى الأصوات الأربعة</h2>
+  <p>تُروى هذه الثلاثية من داخل حضارةٍ تضمّ ثلاثين تريليون مواطن لا يعرفون أنّهم يسكنون جسدًا أو إنسانًا أو حكاية. وكي نسمعهم دون أن نكسر صمتَهم، يتحرّك السرد عبر أربعةِ سجلّاتٍ متمايزة:</p>
+  <div class="voice-card">
+    <div class="voice-name">أوّلًا · البثّ (السجلّ أ)</div>
+    <p>برقيّاتٌ مقتضبةٌ بلا ضمائر تُبَثّ عبر الأنهار الدموية والممرّات العصبية؛ تُبلّغ عن الضغط والأكسجين والاختراق والترميم دون أن تسأل يومًا: <em>لماذا؟</em></p>
+  </div>
+  <div class="voice-card">
+    <div class="voice-name">ثانيًا · المواطن (السجلّ ب)</div>
+    <p>العالم الداخليُّ الحميمُ لخليةٍ واحدة أو عُضيّةٍ واحدة — خليةٌ حمراء، صفيحةٌ دموية، حارسٌ بلعميّ، ميتوكوندريون — تؤدّي أمانتها بإخلاصٍ مطلقٍ لكلٍّ لن تُبصره أبدًا.</p>
+  </div>
+  <div class="voice-card">
+    <div class="voice-name">ثالثًا · السجلّ السريريّ (السجلّ ج)</div>
+    <p>لغةُ المؤسّسةِ الباردةُ القادمةُ من خارج الجلد: تقارير الأجنّة، خزعات التشريح المرضي، التدفّق الخلوي، ونماذج الأورام التنبّؤية — المرآة الخارجية لحروب الجمهورية الخفية.</p>
+  </div>
+  <div class="voice-card">
+    <div class="voice-name">رابعًا · الصمت والناطق الرسمي</div>
+    <p>يُؤرشفُ «الصمت» ظواهرَ تسجّلها الجمهورية وتعجز عن تفسيرها: التهويدات، الحزن، الضحك، الدعاء، السلام. وفي الأعلى، يروي «الناطق الرسمي» حياةً يظنّ أنّه مؤلّفها — دون أن يدري مَن الذي صوّت حقًّا.</p>
+  </div>
+</section>
+
+<section class="contents"><h2>المحتويات</h2><a class="toc0" href="#t001"><span class="tl">الكتاب صفر · التأسيس — الخلية الأولى</span><span class="tf">8</span></a><a class="toc1" href="#t002"><span class="tl">استهلال · التعداد: واحد</span><span class="tf">9</span></a><a class="toc1" href="#t003"><span class="tl">الحركة صفر · الانقسام الأوّل والانشقاق الأوّل (الأيام ١–٥)</span><span class="tf">10</span></a><a class="toc1" href="#t004"><span class="tl">الحركة الأولى · المعاهدة الفيروسية والشاطئ الغريب (الأيام ٦–١٤)</span><span class="tf">12</span></a><a class="toc1" href="#t005"><span class="tl">الحركة الثانية · الطيّة الكبرى (الأسبوع الثالث)</span><span class="tf">13</span></a><a class="toc1" href="#t006"><span class="tl">الحركة الثالثة · النبضة الأولى (اليوم الثاني والعشرون)</span><span class="tf">14</span></a><a class="toc1" href="#t007"><span class="tl">الحركة الرابعة · النحتُ بالنار والرحيل (الأسابيع ٥–١٢)</span><span class="tf">16</span></a><a class="toc1" href="#t008"><span class="tl">الحركة الخامسة · الكرسيّ الفارغ والبروفة (الأسابيع ٢٠–٣٨)</span><span class="tf">17</span></a><a class="toc1" href="#t009"><span class="tl">الصمت · ٠ — قبل الكلمة الأولى</span><span class="tf">18</span></a><a class="toc1" href="#t010"><span class="tl">الحركة السادسة · المنفى والنفس الأوّل (اليوم ٢٨٠ — جسر إلى الكتاب الأوّل)</span><span class="tf">19</span></a><a class="toc0" href="#t011"><span class="tl">الكتاب الأول — جمهورية الخلايا</span><span class="tf">22</span></a><a class="toc1" href="#t012"><span class="tl">استهلال · نبضةٌ واحدة</span><span class="tf">24</span></a><a class="toc1" href="#t013"><span class="tl">الحركة الأولى · الاستيقاظ</span><span class="tf">26</span></a><a class="toc1" href="#t014"><span class="tl">الحركة الثانية · النهر</span><span class="tf">84</span></a><a class="toc1" href="#t015"><span class="tl">الحركة الثالثة · الحارس</span><span class="tf">128</span></a><a class="toc1" href="#t016"><span class="tl">الحركة الرابعة · الشرارة</span><span class="tf">190</span></a><a class="toc1" href="#t017"><span class="tl">الحركة الخامسة · الشِّفرة</span><span class="tf">230</span></a><a class="toc1" href="#t018"><span class="tl">الحركة السادسة · الوجه</span><span class="tf">280</span></a><a class="toc1" href="#t019"><span class="tl">الحركة السابعة · الانفصال</span><span class="tf">323</span></a><a class="toc1" href="#t020"><span class="tl">الحركة الثامنة · العودة</span><span class="tf">396</span></a><a class="toc1" href="#t021"><span class="tl">الحركة التاسعة · الصحوة التالية</span><span class="tf">466</span></a><a class="toc0" href="#t022"><span class="tl">الكتاب الثاني — حالة حرب</span><span class="tf">659</span></a><a class="toc1" href="#t023"><span class="tl">استهلال</span><span class="tf">661</span></a><a class="toc1" href="#t024"><span class="tl">العصر الذهبي</span><span class="tf">663</span></a><a class="toc1" href="#t025"><span class="tl">العدو الخفي</span><span class="tf">673</span></a><a class="toc1" href="#t026"><span class="tl">الحرب الأهليّة</span><span class="tf">685</span></a><a class="toc1" href="#t027"><span class="tl">العالم الخارجي</span><span class="tf">694</span></a><a class="toc1" href="#t028"><span class="tl">عصر الآلات</span><span class="tf">703</span></a><a class="toc1" href="#t029"><span class="tl">الحرب الأخيرة</span><span class="tf">713</span></a><a class="toc1" href="#t030"><span class="tl">خاتمة</span><span class="tf">723</span></a><a class="toc1" href="#t031"><span class="tl">سجلّ الشخصيات</span><span class="tf">726</span></a><a class="toc1" href="#t032"><span class="tl">ملحق الحالة · سرقة السكّان القدامى (الأنابيب النانوية)</span><span class="tf">728</span></a><a class="toc0" href="#t033"><span class="tl">الملاحق — الدليل والمصادر والمؤلف</span><span class="tf">729</span></a><a class="toc1" href="#t034"><span class="tl">سجلّ مواطني الجمهورية — دليل الشخصيات</span><span class="tf">729</span></a><a class="toc1" href="#t035"><span class="tl">كلمة المؤلف والمصادر العلمية</span><span class="tf">731</span></a><a class="toc1" href="#t036"><span class="tl">شكر وتقدير</span><span class="tf">732</span></a><a class="toc1" href="#t037"><span class="tl">عن المؤلف</span><span class="tf">733</span></a><a class="toc1" href="#t038"><span class="tl">أعمالٌ أخرى للدكتور محمد الفاضل</span><span class="tf">734</span></a><a class="toc1" href="#t039"><span class="tl">بيانات الطبعة</span><span class="tf">736</span></a></section>
 
 <section class="part-plate">
   <span id="t001"></span>
@@ -3347,5 +3462,104 @@ p.lead::first-letter { float: left; font-size: 28pt; line-height: 0.84; padding-
 </section>
 
 </div>
+
+<section class="back-chapter"><span id="t033"></span><span id="t034"></span>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">سجلّ مواطني الجمهورية — دليل الشخصيات</h2>
+  <div class="cast-grid">
+    <div class="cast-item"><strong>الخلية الأولى / اللاقحة (الكتاب صفر)</strong> — «التعداد: واحد.» نصفا سِفرٍ يلتقيان في العتمة المالحة؛ الغرفةُ الوحيدة التي ينحدر منها ثلاثون تريليون مواطن.</div>
+    <div class="cast-item"><strong>سينسيتين-١ (ERVW-1)</strong> — «العدوّ الذي بقي ليبني السور.» فيروسٌ قديمٌ مستأنسٌ أُوقظَ ليصهرَ الجسر المشيميّ.</div>
+    <div class="cast-item"><strong>إري (الخلية الحمراء)</strong> — «احمل دون أن تعرف.» تخلع نواتها في النخاع لتحمل أكثر من مليار ذرّة حديد عبر ٢٥٠٬٠٠٠ دورة خلال ١٢٠ يومًا.</div>
+    <div class="cast-item"><strong>ثرومبي (الصفيحة الدموية)</strong> — «بطلُ الأربعين ثانية.» شظيةٌ من خلية النوّاء تدور في النهر منتظرةً التمزّق الواحد الذي يُنهيها.</div>
+    <div class="cast-item"><strong>الحارس (البَلعَميّة)</strong> — «الثقة تقتل، والارتياب يُنقذ.» سليلُ كشّافة كيس المحّ الأقدم من العظم، يفحص الحدود عبر CD47 ومستشعرات الأنماط.</div>
+    <div class="cast-item"><strong>الخلية العَدِلة (Neutrophil)</strong> — «تصرّف الآن، لا تفهم أبدًا.» المستجيبُ الأوّل الذي يعيش ساعاتٍ في الدم وأيامًا في الأنسجة ويُلقي بحمضه النوويّ شبكةً في وجه الغزاة.</div>
+    <div class="cast-item"><strong>الجسم المضاد</strong> — «هناك شكل.» يُنحتُ لعدوٍّ واحدٍ بعينه، ويبقى بعد الحرب ذاكرةً حيّةً لوجهٍ لن يُنسى.</div>
+    <div class="cast-item"><strong>الخلية الكبدية</strong> — «لا شيء نقي.» خيميائيّ الجمهورية الهادئ الذي يحوّل السموم والفوضى إلى عملةٍ قابلةٍ للحياة.</div>
+    <div class="cast-item"><strong>الميتوكوندريون</strong> — «المعاهدة القديمة.» نزيلٌ أقدمُ من الجمهورية بمليار عام يحمل سِفرَه الدائريّ ذا السبعة والثلاثين جينًا، يُشعل النار للحارس والخائن على السواء.</div>
+    <div class="cast-item"><strong>الخلية الرِّجلية (الكُلية)</strong> — «هناك توازن.» قاضٍ جزيئيّ يُرشّح ١٨٠ لترًا يوميًا ليقرّر ما تُبقيه الجمهورية وما تطرحه.</div>
+    <div class="cast-item"><strong>المهندس (كريسبر) وأمين الأرشيف تاو (الكتاب الثاني)</strong> — مبضعٌ جزيئيٌّ قادمٌ من الخارج يقتبس عشرين حرفًا من السِّفر، وحافظُ السقالات العصبية الذي تُغلق طرقه المتشابكةُ غُرفَ الذاكرة.</div>
+    <div class="cast-item"><strong>الناطق الرسمي</strong> — الصوت الواعي في الأعلى، يتدرّب على خطاباتٍ لأحكامٍ أصدرتها بالفعل ثلاثون تريليون خليةٍ صامتة في الأسفل.</div>
+  </div>
+</section>
+
+
+<section class="back-chapter"><span id="t035"></span>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">كلمة المؤلف والمصادر العلمية</h2>
+  <p>تقوم كلُّ استعارةٍ في ثلاثية «جمهورية الخلايا» على حقائق بيولوجية محكّمة. فبينما تنتمي أصواتُ المواطنين إلى الخيال الأدبي، تخضع أعمارهم وهجراتهم ومعاهداتهم لأدقّ ما توصّل إليه العلم المعاصر:</p>
+  <ul class="sci-list">
+    <li><strong>التعداد السكّاني والشبكة الوعائية:</strong> نحو ٣٠ تريليون خلية بشرية (منها ~٢٥ تريليون خلية حمراء) ونحو ٣٨ تريليون بكتيريا متعايشة (Sender et al., <em>PLoS Biology</em> 2016)، تربطها شبكة أوعية دموية تمتدّ بين ٩٬٠٠٠ و١٩٬٠٠٠ كيلومتر (Poole et al., <em>Microcirculation</em> 2021).</li>
+    <li><strong>التأسيس والمشيمة الفيروسية:</strong> يبني الجين الفيروسي المستأنس <em>ERVW-1</em> (سينسيتين-١) الجسرَ المشيميّ (Mi et al., <em>Nature</em> 2000)، وينمو الجنين في رحمٍ معقّمٍ ليبدأ استيطان الميكروبيوم عند لحظة الولادة (Kennedy et al., <em>Nature</em> 2023).</li>
+    <li><strong>النزلاء القدامى والأنابيب النانوية:</strong> يحمل جينوم الميتوكوندريا البشري ٣٧ جينًا بالضبط في ١٦٬٥٦٩ زوجًا قاعديًا (Anderson et al., <em>Nature</em> 1981)، وتمدّ الخلايا السرطانية أنابيب نانوية من الأكتين لسرقة الميتوكوندريا من الخلايا التائية القاتلة (Saha et al., <em>Nature Nanotechnology</em> 2022).</li>
+    <li><strong>المناعة والتنوّع العصبي:</strong> تنحدر البلاعم المقيمة من كيس المحّ الجنيني وتحمل ذاكرةً مناعيةً فوق-جينية (Gomez Perdiguero 2015؛ Netea 2016)، وتحمل العصبونات القشرية بصماتِ تنوّعٍ جينيّ عبر عناصر <em>LINE-1</em> (Coufal 2009)، بينما يُرمِّز الدوبامين الصادر من المنطقة السقيفية البطنية (VTA) خطأ توقّع المكافأة (Schultz 1997).</li>
+  </ul>
+</section>
+
+
+<section class="back-chapter"><span id="t036"></span>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">شكر وتقدير</h2>
+  <p>كُتبت هذه الثلاثية في الساعاتِ الهادئةِ بين نوباتِ الطوارئ، وجراحةِ الأعصاب، والعناية المركّزة، وسطورِ البرمجة.</p>
+  <p>أعمقُ الامتنان للأطباء والممرضين وأخصائيي التشريح المرضي، وللمرضى الذين علّمني صمودُهم أنّ خلفَ كلّ ملفٍّ سريريٍّ حضارةً ملحميةً تقاتلُ بصمتٍ في العتمة. وإلى أساتذتي في الطب وتحسين الجودة الصحية، وزملائي في BrainSAIT بالرياض، وإلى كلّ قارئٍ رافقَ إري وثرومبي والحارس من النبضة الأولى حتى الأخيرة — شكرًا لإصغائكم إلى الصمت.</p>
+</section>
+
+
+<section class="back-chapter"><span id="t037"></span>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">عن المؤلف</h2>
+  <p><strong>الدكتور محمد الفاضل</strong> طبيبٌ، وروائيّ، ومهندسُ أنظمةِ ذكاءٍ اصطناعيٍّ سريريّ، ومؤسّس شركة <strong>BrainSAIT</strong> في الرياض بالمملكة العربية السعودية. يقعُ مشروعه الفكريُّ والأدبيُّ عند نقطةِ الالتقاء بين طبّ السرير، وهندسةِ النظم الصحية الموثّقة، والأدبِ الفلسفيّ.</p>
+  <p>بدأت مسيرتُه الطبية عام ٢٠١٠ بحصوله على بكالوريوس الطب والجراحة (MBBS) من جامعة إفريقيا العالمية، وعمل في أشدّ الميادين السريرية حساسيةً وإلحاحًا: <strong>طبّ الطوارئ</strong> (مركز رافا الطبي بالرياض)، و<strong>جراحة الأعصاب</strong> (مستشفى أستر سند)، و<strong>العناية المركّزة والحرجة</strong> (مستشفى أنفاس للرعاية الطبية)، ثمّ طبيبًا مؤسسيًا لمراجعة المطالبات وإدارة دورة الإيرادات عبر ستة فروع لمستشفيات الحياة الوطنية. وهو زميلُ برنامج «مستشار تحسين الجودة» بمعهد تحسين الرعاية الصحية (IHI)، وحاصلٌ على شهادات متخصصة في دمج الذكاء الاصطناعي في الرعاية الصحية (منظمة الصحة العالمية) والتوافق التشغيلي الصحي (FHIR / HL7).</p>
+  <p>بصفته المؤسّس والرئيس التنفيذي لـ <strong>BrainSAIT</strong> (منذ ٢٠١٩)، يطوّر بنيةً تحتيةً صحيةً قابلةً للتحقّق تضع الطبيب في مركز القرار — مثل سجلّ مقدّمي الرعاية (BPR) وClinicFlow وDoctor OS — وله حُزَمٌ برمجيةٌ طبية مفتوحة المصدر (<em>brainsait-pyheart</em> و<em>brainsait-pybrain</em>). وبين رواياته ومؤلفاته التقنية، تظلّ أطروحته واحدة: <em>الإنسانُ ليس مجرّد بيانات؛ خلفَ كلّ نظامٍ تسكنُ جمهوريةٌ هشّةٌ ومضيئةٌ تستحقُّ الكرامة والإتقان.</em></p>
+  <div class="author-links">الموقع: fadil369.github.io &nbsp;·&nbsp; ORCID: 0009-0003-7485-3575 &nbsp;·&nbsp; GitHub: github.com/Fadil369</div>
+</section>
+
+
+<section class="back-chapter"><span id="t038"></span>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">أعمالٌ أخرى للدكتور محمد الفاضل</h2>
+  <p class="books-intro">من الرواية الفلسفية إلى هندسة الذكاء الاصطناعي السريري، تمتدّ مكتبة الدكتور محمد الفاضل عبر أربعةِ رفوفٍ متكاملة، يطرح كلٌّ منها السؤالَ ذاتَه: كيف تخدمُ الأنظمةُ المعقّدة — حيويةً كانت أم رقمية — كرامةَ الإنسان؟</p>
+
+  <div class="shelf">
+    <div class="shelf-title">أوّلًا · الأدب الروائي والفلسفي</div>
+    <ul class="book-list">
+      <li><strong>بين نبضةٍ وأخرى</strong> (<em>Between One Beat and Another</em> — باللغتين العربية والإنجليزية) — تأمّلٌ روائيٌّ حميمٌ في البرزخ الهشّ بين نبضتَين، حيث تلتقي الذاكرةُ والحبُّ واليقظةُ السريرية.</li>
+      <li><strong>الدولة الفاضلة</strong> (<em>The Virtuous State</em>) — استقصاءٌ فلسفيٌّ في الحوكمة والعدالة وبنية المعنى في عالمٍ متشظٍّ.</li>
+      <li><strong>كلّ الرجال</strong> (<em>All Men</em>) — لوحةٌ أدبيةٌ عن الواجب والصمود والثقلِ غير المعلَن عبر الأجيال.</li>
+    </ul>
+  </div>
+
+  <div class="shelf">
+    <div class="shelf-title">ثانيًا · الطب والذكاء الاصطناعي الصحي</div>
+    <ul class="book-list">
+      <li><strong>قيادة البهجة في الرعاية الصحية</strong> (<em>Leading Joy in Healthcare</em>) · <strong>المستشفى في المنزل</strong> (<em>The Hospital at Home</em>) · <strong>المستشفى اللامركزي</strong> (<em>The Decentralized Hospital</em>) — إعادة تصور رعايةٍ صحيةٍ إنسانيةٍ وموزّعة تتجاوز جدران المؤسّسة التقليدية.</li>
+      <li><strong>الشيفرة السريرية</strong> (<em>Clinical Code</em>) · <strong>جسر الصحة الرقمية</strong> (<em>Digital Health Bridge</em>) · <strong>نظام BrainSAIT الصحي</strong> · <strong>الذكاء الاصطناعي الصحي ٢٠٢٥</strong>.</li>
+      <li><strong>التحوّل الصحي السعودي</strong> · <strong>دليل الابتكار الصحي السعودي</strong> · <strong>تكامل اعتماد ونفيس</strong> (<em>Etimad &amp; NPHIES Integration</em>).</li>
+    </ul>
+  </div>
+
+  <div class="shelf">
+    <div class="shelf-title">ثالثًا · استراتيجية الذكاء الاصطناعي والكتابة الاحترافية</div>
+    <ul class="book-list">
+      <li><strong>معادلة الاستثنائي</strong> (<em>The Outlier Equation</em>) · <strong>من الفكرة إلى السوق</strong> (<em>From Mind to Market</em>) · <strong>اقتصاد مهارات الذكاء الاصطناعي</strong> · <strong>إتقان الكتابة الاحترافية</strong> (<em>Professional Writing Mastery</em>).</li>
+      <li><strong>منظومة واحدة وذكاء بلا حدود</strong> · <strong>مخطط الذكاء الاصطناعي الخاص</strong> · <strong>الوكيل الذكي المستدام</strong> · <strong>هندسة الوكيل الصوتي</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="shelf">
+    <div class="shelf-title">رابعًا · هندسة الأنظمة والاستقلالية الرقمية</div>
+    <ul class="book-list">
+      <li><strong>مخطط الاستقلالية الرقمية</strong> (<em>Digital Autonomy Blueprint</em>) · <strong>بلوغ مليون طلب في الثانية</strong> (<em>One Million RPS Achieved</em>) · <strong>تشريح ذكاء أبل</strong> (<em>Apple AI Anatomy</em>) · <strong>مخطط واجهات البرمجة</strong> (<em>The API Blueprint</em>).</li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="colophon-page"><span id="t039"></span>
+  <div class="ded-ornament">✦ ✦ ✦</div>
+  <div class="colo-title">بيانات الطبعة</div>
+  <p>صُمّمت هذه الطبعة الكاملة للثلاثية (الكتاب صفر، والكتاب الأول، والكتاب الثاني) بخطّ «أميري» العربي الكلاسيكي وبمقاس A5 (١٤٨ × ٢١٠ مم) على خلفية رقّ عتيق، مزوّدةً بأغلفةٍ فنيّةٍ كاملة الهوامش ولوحاتِ فواصلَ مذهّبة لكلّ مجلد.</p>
+  <p class="colo-year">الرياض · ٢٠٢٦</p>
+</section>
+
 </body>
 </html>

@@ -27,6 +27,8 @@ except ImportError:
     pymupdf = None
 
 COMPLETE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(COMPLETE_DIR))
+import trilogy_matter as TM
 PUB_DIR = COMPLETE_DIR.parent
 REPO_DIR = PUB_DIR.parent
 B2_AR_CLEAN_FRAG = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/90074e43-b419-4428-a64d-fe67ba2ce580/scratch/omnibus_qa/b2_ar_clean_source.html")
@@ -305,6 +307,26 @@ def build_omnibus_html(lang: str, markers: bool, folios: dict | None) -> tuple[s
             body_parts.append(h_str)
         body_parts.append("</div>")
 
+        # Back Matter (English) with real TOC markers
+        bm_en_order = [
+            ("dramatis", "Citizens of the Republic — A Field Guide"),
+            ("science", "Author's Note & Scientific Provenance"),
+            ("acknowledgments", "Acknowledgments"),
+            ("about", "About the Author"),
+            ("other_books", "Also by Dr. Mohamed El Fadil"),
+            ("colophon", "Colophon"),
+        ]
+        m_bm = mark("BACK MATTER — Field Guide, Author & Library", 0)
+        first_bm = True
+        for k, lbl in bm_en_order:
+            mi = mark(lbl, 1)
+            frag = TM.EN_BACK_MATTER[k]
+            prefix = (mk(m_bm) if first_bm else "") + mk(mi)
+            first_bm = False
+            frag = re.sub(r"(<section[^>]*>)", lambda m: m.group(1) + prefix, frag, count=1)
+            body_parts.append(frag)
+
+        front_matter_html = TM.EN_FRONT_MATTER
         cover_html = """
 <section class="omnibus-cover">
   <img class="plate-art" src="../covers/omnibus-english-cover.jpg" alt="The Republic of Cells Complete Edition Cover">
@@ -392,6 +414,26 @@ def build_omnibus_html(lang: str, markers: bool, folios: dict | None) -> tuple[s
         body_parts.append(AR_HEIST_BONUS.replace('<section class="chapter b2-bonus">', f'<section class="chapter b2-bonus">{mk(mb)}', 1))
         body_parts.append("</div>")
 
+        # Back Matter (Arabic) with real TOC markers
+        bm_ar_order = [
+            ("dramatis", "سجلّ مواطني الجمهورية — دليل الشخصيات"),
+            ("science", "كلمة المؤلف والمصادر العلمية"),
+            ("acknowledgments", "شكر وتقدير"),
+            ("about", "عن المؤلف"),
+            ("other_books", "أعمالٌ أخرى للدكتور محمد الفاضل"),
+            ("colophon", "بيانات الطبعة"),
+        ]
+        m_bm = mark("الملاحق — الدليل والمصادر والمؤلف", 0)
+        first_bm = True
+        for k, lbl in bm_ar_order:
+            mi = mark(lbl, 1)
+            frag = TM.AR_BACK_MATTER[k]
+            prefix = (mk(m_bm) if first_bm else "") + mk(mi)
+            first_bm = False
+            frag = re.sub(r"(<section[^>]*>)", lambda m: m.group(1) + prefix, frag, count=1)
+            body_parts.append(frag)
+
+        front_matter_html = TM.AR_FRONT_MATTER
         cover_html = """
 <section class="omnibus-cover">
   <img class="plate-art" src="../covers/omnibus-arabic-cover.jpg" alt="غلاف الطبعة الكاملة لجمهورية الخلايا">
@@ -577,8 +619,8 @@ p.lead::first-letter {{ float: left; font-size: 28pt; line-height: 0.84; padding
 
     doc = (
         f'<!DOCTYPE html>\n<html lang="{lang}" dir="{"rtl" if ar else "ltr"}">\n'
-        f'<head><meta charset="UTF-8"><title>{title_str}</title><style>{css}</style></head>\n'
-        f'<body>\n{cover_html}\n{toc_html}\n' + "\n".join(body_parts) + "\n</body>\n</html>\n"
+        f'<head><meta charset="UTF-8"><title>{title_str}</title><style>{css}\n{TM.MATTER_CSS_COMMON}</style></head>\n'
+        f'<body>\n{cover_html}\n{front_matter_html}\n{toc_html}\n' + "\n".join(body_parts) + "\n</body>\n</html>\n"
     )
     return doc, entries
 
