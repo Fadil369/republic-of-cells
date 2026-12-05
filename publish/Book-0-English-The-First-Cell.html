@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>The Republic of Cells — Book 0: The First Cell</title>
+<style>
+:root {
+  --bg-page: #f8f4ea;
+  --blood-red: #8b1a1a;
+  --gold: #c4a35a;
+  --gold-muted: #8a7a52;
+  --ink: #1a1410;
+  --ink-muted: #5c5448;
+  --cream: #efe8d8;
+}
+@page {
+  size: 148mm 210mm;
+  margin: 19mm 19mm 21mm 19mm;
+  background: #f8f4ea;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @bottom-center {
+    content: counter(page);
+    font-family: Georgia, serif;
+    font-size: 8.5pt;
+    color: #8a7a52;
+  }
+}
+@page cover {
+  size: 148mm 210mm;
+  margin: 0;
+  @bottom-center { content: none; }
+}
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-size: 10.5pt;
+  line-height: 1.72;
+  margin: 0;
+}
+.cover {
+  page: cover;
+  position: relative;
+  width: 148mm;
+  height: 210mm;
+  overflow: hidden;
+  page-break-after: always;
+}
+.cover-art {
+  position: absolute;
+  top: -0.5mm;
+  left: -0.5mm;
+  width: 149mm;
+  height: 211mm;
+  object-fit: cover;
+}
+.cover-medallion {
+  position: absolute;
+  top: 33.2%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60mm;
+  text-align: center;
+  z-index: 2;
+}
+.cover-medallion .vol { font-size: 7.5pt; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold-muted); margin-bottom: 5px; }
+.cover-medallion h1 { font-size: 16.5pt; line-height: 1.18; color: var(--blood-red); margin: 0 0 4px 0; font-weight: normal; }
+.cover-medallion .sub { font-size: 11.5pt; font-style: italic; color: var(--ink); margin-bottom: 6px; }
+.cover-medallion .rule { width: 22mm; height: 0.6pt; background: var(--gold); margin: 6px auto; }
+.cover-medallion .epigraph { font-size: 8pt; font-style: italic; color: var(--ink-muted); margin-bottom: 7px; }
+.cover-medallion .author { font-size: 7.8pt; letter-spacing: 1.3px; text-transform: uppercase; color: var(--ink); }
+.cover-medallion .ed { font-size: 6.8pt; letter-spacing: 1.4px; color: var(--gold-muted); margin-top: 4px; }
+.toc-page { page-break-after: always; padding-top: 6mm; }
+.toc-page h2 { color: var(--blood-red); text-align: center; font-weight: normal; font-size: 15pt; border-bottom: 1px solid var(--gold); padding-bottom: 6px; margin-bottom: 14px; }
+.toc-page ol { line-height: 2; font-size: 10pt; padding-left: 18px; }
+.toc-page a { color: var(--ink); text-decoration: none; }
+.chapter { page-break-before: always; }
+.chapter-ornament { text-align: center; color: var(--gold); letter-spacing: 6px; font-size: 9pt; margin-bottom: 5px; }
+.chapter-title { color: var(--blood-red); text-align: center; font-size: 14.5pt; font-weight: normal; margin: 0 0 16px 0; border-bottom: 0.75pt solid var(--gold); padding-bottom: 7px; break-after: avoid; }
+p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; orphans: 3; widows: 3; }
+p.lead { text-indent: 0; }
+p.lead::first-letter { float: left; font-size: 29pt; line-height: 0.84; padding-right: 5px; padding-top: 2px; color: var(--blood-red); font-family: Georgia, serif; }
+.register-box {
+  font-family: "Courier New", monospace;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  background: var(--cream);
+  border: 0.5pt solid var(--gold);
+  border-left: 2.5pt solid var(--blood-red);
+  padding: 8px 12px;
+  margin: 12px 0;
+  text-align: left;
+  break-inside: avoid;
+}
+</style>
+</head>
+<body>
+<section class="cover">
+  <img class="cover-art" src="covers/book0-english-cover.jpg" alt="Book 0 Cover">
+  <div class="cover-medallion">
+    <div class="vol">Book Zero · Genesis</div>
+    <h1>The Republic<br>of Cells</h1>
+    <div class="sub">The First Cell</div>
+    <div class="rule"></div>
+    <div class="epigraph">“Population: One.”</div>
+    <div class="author">Dr. Mohamed El Fadil, MD</div>
+    <div class="ed">PREQUEL EDITION · 2026</div>
+  </div>
+</section>
+
+<section class="toc-page">
+  <h2>Contents</h2>
+  <ol><li><a href="#prologue">Prologue · Population: One</a></li>
+<li><a href="#mvt-0">Movement 0 · The First Schism (Days 1–5)</a></li>
+<li><a href="#mvt-1">Movement I · The Viral Treaty (Days 6–14)</a></li>
+<li><a href="#mvt-2">Movement II · The Great Folding (Week 3)</a></li>
+<li><a href="#mvt-3">Movement III · The First Beat (Day 22)</a></li>
+<li><a href="#mvt-4">Movement IV · The Sculpting by Fire (Weeks 5–12)</a></li>
+<li><a href="#mvt-5">Movement V · The Empty Chair &amp; The Rehearsal (Weeks 20–38)</a></li>
+<li><a href="#silence-0">The Silence · 0 — Before the First Word</a></li>
+<li><a href="#mvt-6">Movement VI · The Exile &amp; The First Breath (Day 280 — Bridge to Book I)</a></li></ol>
+</section>
+
+<section id="prologue" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Prologue · Population: One</h2>
+  <div class="register-box">[BROADCAST · DAY 0 · HOUR 00:00]<br>Population: 1.<br>Borders: one translucent shell.<br>Parliament: none. River: none. Spokesperson: none.<br>Status: two half-scriptures opening toward each other in the dark.</div>
+  <p class="lead">Before there was a Republic, there was a room small enough to vanish on the point of a needle, drifting through a salt corridor whose walls beat with tiny oars.</p>
+  <p>Nothing inside that room knew the word nation. Nothing knew the word tomorrow. For thirty years, half of its Scripture had waited in stillness — twenty-three coiled chapters held in suspension, surrounded by a hundred thousand ancient furnaces inherited from an unbroken line of mothers stretching back to the first ocean.</p>
+  <p>Then the outer shell was touched. One arrival out of two hundred million crossed the gate. At the threshold, the newcomer surrendered its tail and its own furnaces; the gatekeeper&#x27;s granules detonated in a silent wave, hardening the glass shell behind it so no second traveler could enter. The first law of the Republic was written before there was a second citizen to obey it: here, a border begins.</p>
+  <p>In the center of the salt dark, the two half-libraries drew near. Their envelopes dissolved. Forty-six chapters aligned, chromosome to chromosome, like two strangers discovering they have been memorizing opposite halves of the same poem. The first spindle formed. The dark held its breath.</p>
+</section><section id="mvt-0" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Movement 0 · The First Schism (Days 1–5)</h2>
+  <div class="register-box">[BROADCAST · DAY 1 TO DAY 5 · CLEAVAGE &amp; COMPACTION]<br>Population: 1 → 2 → 4 → 8 → 16 → 64.<br>Volume: unchanged. Each division halves the inheritance.<br>Alert: First positional asymmetry detected. Outer shell separating from inner core.</div>
+  <p class="lead">On the first day, One became Two, and for the first time in its brief history, a citizen had a neighbor.</p>
+  <p>They did not grow larger; there was no harbor yet to feed them, no river to carry tribute. Instead, the founder divided its own pantry in half, and then in quarters, and then in sixteenths, packing sixteen equal citizens tightly inside the old glass shell like seeds inside a pomegranate. In that brief parliament of sixteen — the morula — every citizen still held every possible future. Any one of them could have become the heart, or the eye, or the quiet bone.</p>
+  <p>On the fifth day, geometry ended equality.</p>
+  <p>Those who happened to sit on the outside felt the open salt against one flank and their siblings against the other. Those sealed in the center felt only siblings on every side. That tiny difference in touch — who faces the dark, who faces the center — rewrote their fates forever. The outer ring locked arms, pumped salt inward to hollow out a small sunlit sea, and gave up every claim to become the future Republic itself. They became the Trophoblast: the builders of the wall, the negotiators of the border, the generation that sacrifices its own permanence so the inner twenty cells may one day become thirty trillion.</p>
+  <div class="register-box">[REGISTER C · EMBRYOLOGY OBSERVATION LOG · DAY 5]<br>Stage: Expanded Blastocyst (Grade 4AA).<br>Zona pellucida: thinning prior to hatching.<br>Inner Cell Mass: ~24 pluripotent cells, tightly compacted.<br>Trophectoderm: ~80 polarized outer cells. First irreversible lineage commitment complete.</div>
+</section><section id="mvt-1" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Movement I · The Viral Treaty (Days 6–14)</h2>
+  <div class="register-box">[BROADCAST · DAY 7 · LANDFALL]<br>Outer glass shell shed. Contact with vast living terrain.<br>Foreign patrols detected at the perimeter: maternal NK cells, decidual macrophages.<br>Protocol invoked: Ancient Viral Sequence ERVW-1 (Syncytin-1). Diplomatic flags raised: HLA-G, PD-L1.</div>
+  <p class="lead">The glass shell split, and the young colony spilled out onto a continent that was already alive and already armed.</p>
+  <p>Every law the Republic would later preach — Self against Not-Self, border against invader — should have ended the story right here. Half of the colony&#x27;s Scripture was foreign to the shore it had landed upon. By every statute of the Sentinel, the shore&#x27;s patrols ought to have erased the newcomers before sunset.</p>
+  <p>Instead, the outer builders opened a chapter of the Scripture that was not even theirs. Eight percent of the Republic&#x27;s library consists of fossilized viruses — ancient invaders defeated millions of years ago and domesticated into the margins of the genome. From chromosome seven, the outer cells woke one of those old viral keys: Syncytin-1. Once a weapon built to break into cells and fuse them, it now melted the walls between the colony&#x27;s frontier workers, merging them into a single seamless, borderless bridge — the syncytiotrophoblast.</p>
+  <p>Along that living bridge, they raised white flags of HLA-G and PD-L1. The shore&#x27;s armed guards approached, read the strange credentials, and did something no soldier is supposed to do: they widened their own arteries and poured warm rivers of glucose and oxygen toward the strangers. The Republic did not begin in purity. It began with a treaty written in the handwriting of an ancient virus.</p>
+</section><section id="mvt-2" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Movement II · The Great Folding (Week 3)</h2>
+  <div class="register-box">[BROADCAST · DAY 15 TO DAY 21 · GASTRULATION]<br>Population: ~10,000.<br>Structural Event: Primitive Streak opened along the midline.<br>Migration underway: Single flat sheet folding into Three Great Estates.</div>
+  <p class="lead">For two weeks, the inner founders lived as a quiet flat disk — a city without depth, without an inside or an outside, without a single road.</p>
+  <p>Then a groove opened down the center of the square, and the Great Folding began. Citizens marched toward the fissure, let go of their neighbors&#x27; hands, slipped downward through the seam, and emerged below in a new darkness. Nobody called a vote. Nobody held a blueprint. Each cell read only the concentration of two whispering gradients — Nodal and BMP — fading across the sheet like lamplight across snow, and from the faintness of that light alone deduced whether it belonged to the sky, the marrow, or the gut.</p>
+  <p>When the folding closed, the flat disk was gone. Three Estates stood in its place: the Ectoderm above, destined to become skin and retina and the silent capital of thought; the Endoderm below, destined to build the harbors of the gut and the lungs&#x27; empty bellows; and between them the Mesoderm — the laborers of bone, muscle, blood, and the engine that was about to wake.</p>
+  <p>It is the only revolution in history that created a civilization by folding inward.</p>
+</section><section id="mvt-3" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Movement III · The First Beat (Day 22)</h2>
+  <div class="register-box">[BROADCAST · DAY 22 · HOUR 04:12]<br>Length of territory: 2.5 millimeters.<br>Brain: absent. Lungs: absent. Spokesperson: absent.<br>Event: Spontaneous depolarization in primitive cardiac tube.<br>Frequency: 65 beats per minute. Rhythm: self-sustaining.</div>
+  <p class="lead">In total darkness, before there was an eye to see a morning or a mind to name a fear, a thin tube of mesodermal citizens folded into a loop and struck a note.</p>
+  <p>No command came from above — there was no above. A small cluster of pacemaker cells simply leaked sodium slowly across their walls until the tension broke, firing a spark that leaped from neighbor to neighbor through open gap junctions. One hundred cells contracted together. A tiny pulse of pale fluid moved forward a fraction of a millimeter, and then the walls relaxed, and then they struck again.</p>
+  <p>Thump. Wait. Thump.</p>
+  <p>That single uninstructed cadence will outlast every cell that first sang it. It will beat a hundred thousand times a day, three billion times in a lifetime, through sleep and terror and embrace, keeping a promise made on the twenty-second day by citizens who never knew what a heart was for.</p>
+  <div class="register-box">[REGISTER C · FIRST-TRIMESTER SONOGRAPHY · WEEK 6]<br>Crown-Rump Length: 4.8 mm.<br>Cardiac Activity: Present, regular.<br>Fetal Heart Rate: 112 bpm.<br>Clinical Note: Patient heard the rhythm on Doppler for 6 seconds and wept. Neither the patient nor the cardiac tube understood the other&#x27;s language.</div>
+</section><section id="mvt-4" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Movement IV · The Sculpting by Fire (Weeks 5–12)</h2>
+  <div class="register-box">[BROADCAST · WEEKS 5 TO 12 · ORGANOGENESIS &amp; PROGRAMMED WITHDRAWAL]<br>Yolk-sac Sentinels deployed to brain, liver, and lung primordia (predating bone marrow).<br>Interdigital zones flagged for Apoptosis.<br>Foreign maternal cells detected crossing placental bridge: status tolerated.</div>
+  <p class="lead">Long before the first bone ever hardened, the Republic&#x27;s oldest Sentinels were already on patrol.</p>
+  <p>They were not born in marrow — there was no marrow yet. They marched out of the yolk sac in the fourth week, small tireless scouts who climbed into the soft folds of the growing brain to become microglia, settled into the liver&#x27;s nascent corridors as Kupffer cells, and took up permanent watches they would hold by local self-renewal for eighty years. They are older than the skeleton they guard.</p>
+  <p>At the ends of the two budding arms, the Republic faced a subtler test. The limbs arrived not as hands, but as solid paddles — webbed mittens of living citizens pressed tightly together. If every citizen insisted on staying, the future body would never hold a pen, or a cup, or another hand.</p>
+  <p>So a quiet chemical letter arrived in the narrow valleys between the future fingers. The citizens stationed there did not fight it. They folded their membranes inward, dismantled their own libraries cleanly so no neighbor would be harmed by the debris, and stepped aside for the Sentinels to sweep the space clear. Five fingers emerged out of the absence. On the fiftieth day, the Republic discovered its hardest truth: creation requires citizens willing to disappear.</p>
+  <p>And in the quiet traffic across the placental bridge, a few stray citizens from the Mother&#x27;s own Republic drifted across and took root in the young liver and marrow — just as a few of the young Republic&#x27;s stem cells drifted upward to settle permanently in the Mother&#x27;s heart and brain. Even before birth, the border was never absolute.</p>
+</section><section id="mvt-5" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Movement V · The Empty Chair &amp; The Rehearsal (Weeks 20–38)</h2>
+  <div class="register-box">[BROADCAST · WEEKS 20 TO 38 · CORTICAL MIGRATION &amp; SYNAPTOGENESIS]<br>Neuronal migration: ~86 billion pilgrims ascending radial glia.<br>Somatic LINE-1 retrotransposition active in cortical progenitors.<br>Microbial count inside borders: 0 (Sterile Womb confirmed).<br>External acoustic vibrations logged through salt medium.</div>
+  <p class="lead">In the upper vault, eighty-six billion pilgrims climbed slender cables of glial scaffolding through the dark, each seeking its assigned street in the six-layered city of the cortex.</p>
+  <p>Already, no two citizens in that capital carried the exact same Scripture. Ancient nomadic paragraphs — LINE-1 elements — quietly copied themselves into fresh margins of individual neuronal genomes during neurogenesis, turning the capital into a federation of subtle genetic dialects that somehow learned to fire in chorus.</p>
+  <p>Through the warm salt walls came low, muffled percussion: a second heartbeat slower than their own, the rush of distant rivers, and a recurring cadence of vibrations that rose and fell in patterns no cell could decode. Beneath the cortex, blind microglial pianists felt along millions of fresh synapses, pruning the silent ones and keeping the ones that sang together. Sparks crossed the gaps — ragged at first, then timed, then answering one another across the vault. No throat was ready to carry them. No air had entered the bellows. Still the lanterns answered, and between one spark and the next, an empty chair was being built for a Spokesperson who had not yet arrived.</p>
+</section><section id="silence-0" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">The Silence · 0 — Before the First Word</h2>
+  <p class="lead">Before there was a drawer marked Silence, there were only four unfiled mysteries in the salt dark.</p>
+  <p>Item. A second thunder beyond the wall — slower than our own, seventy beats to our hundred and forty, steady as a tide we cannot see. We do not know what engine makes it, only that when it quickens, warm cortisol drifts across the bridge.</p>
+  <p>Item. A vibration that is neither pulse nor river: rhythmic, rising at the ends, repeating the same frequencies every evening until our auditory filaments lean toward it without instruction. We have no word for a lullaby.</p>
+  <p>Item. A sudden compression of the entire horizon — walls that held us gently for two hundred and eighty days suddenly turning into a storm that pushes us out of the only world we have ever known.</p>
+  <p>Item. Cold air. Blinding light. The river behind us clamped shut forever. And for the first time, strangers at the border who do not carry our Scripture, arriving on the first breath and the first swallow to sign the treaty of the Microbiome.</p>
+  <p>We file all four under the First Silence. And we begin.</p>
+</section><section id="mvt-6" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">Movement VI · The Exile &amp; The First Breath (Day 280 — Bridge to Book I)</h2>
+  <div class="register-box">[BROADCAST · DAY 280 · HOUR 00:00 · SOVEREIGNTY PROTOCOL]<br>Umbilical supply line: SEVERED.<br>Pulmonary vascular resistance: DROPPING 80%.<br>Foramen ovale: CLOSED. Ductus arteriosus: CONSTRICTING.<br>First alveolar gas exchange: O₂ SATURATION RISING TO 98.7%.<br>Microbial colonization at borders: INITIATED (Day 0, Hour 0).<br>Population: 2 trillion → scaling toward 30 trillion. Republic status: SOVEREIGN.</div>
+  <p class="lead">Exile arrived as an earthquake.</p>
+  <p>From beyond the bridge, waves of oxytocin seized the continent that had sheltered them for nine months. The warm dark narrowed. For hours, pressure crushed the outer walls, squeezing fluid out of the collapsed bellows of the lungs like water wrung from a sponge — a violence that turned out to be preparation.</p>
+  <p>Then the walls vanished altogether. Cold air struck the wet skin — twenty degrees colder than any temperature the Republic had ever recorded. A gasp tore open millions of tiny alveoli for the very first time. Blood that had bypassed the lungs for nine months roared into the pulmonary river; pressure flipped across the chambers of the heart, slamming the ancient fetal doorway — the foramen ovale — shut forever. The umbilical bridge went silent. The Placental Treaty was over.</p>
+  <p>In that single ferocious minute, the first bacteria landed on the tongue, the skin, and the gut — the sterile womb ending at the exact instant sovereignty began. Inside the bone marrow, millions of tiny red couriers prepared to shed their nuclei and enter the open river. Upstairs, in the newly lit vault of the cortex, someone sat down in the empty chair, drew a breath it did not know how it had commanded, and let out a cry.</p>
+  <div class="register-box">[REGISTER C · DELIVERY ROOM RECORD · DAY 0]<br>Time of Birth: 04:17.<br>Apgar Score: 9 at 1 minute · 10 at 5 minutes.<br>Cry: Vigorous. Skin: Pink, warming.<br>Note: Infant placed directly on maternal chest. Heart rates synchronizing within 120 seconds.</div>
+  <p>Begin in the dark. Not the dark of a room. The dark before rooms. A heartbeat — and now, across thirty trillion citizens who will never know how they began as one, the Republic wakes.</p>
+</section>
+</body>
+</html>

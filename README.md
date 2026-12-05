@@ -19,14 +19,16 @@ The Arabic edition (`جمهورية الخلايا — الطبعة الكامل
 - `docs/CANONICAL-BIOLOGY-BIBLE.json` — machine-readable biological and genomic constants with peer-reviewed citations (PMID/DOI) enforced across both books.
 - `scripts/clean_arabic_html.py`, `scripts/build_book1_english.py`, `scripts/build_book2_arabic.py`, `scripts/build_book2_english.py`, & `scripts/audit_manuscript.py` — reproducible build pipeline and 46-gate automated QA linter across all 4 Arabic & English HTML/PDF editions.
 
-## Publishable Editions (`publish/`)
+## Publishable Editions (`publish/`) — The Complete Trilogy (Books 0, 1 & 2)
 
-All four publishable editions are built with 100% selectable Unicode, zero encoding/BiDi defects, verified scientific constants, and print-ready A5 typography:
+All six publishable editions (Arabic & English across the full trilogy) are built with bespoke full-bleed collector covers, 100% selectable Unicode, zero encoding/BiDi defects, verified scientific constants, and print-ready A5 typography:
 
-- `publish/Book-1-Arabic-جمهورية-الخلايا.html` / `.pdf` — Book 1 Arabic Complete Edition (also synced to root `جمهورية الخلايا — الطبعة الكاملة.pdf`).
-- `publish/Book-1-English-The-Republic-of-Cells.html` / `.pdf` — Book 1 English Clean Publishable Edition (also synced to root `THE-REPUBLIC-OF-CELLS-English-Complete-v2.pdf`; 0 `U+FFFF` tofu, deduplicated, Silence II restored, Closing placed at end).
-- `publish/Book-2-Arabic-حالة-حرب.html` / `.pdf` — Book 2 Arabic (*State of War*, title corrected from `حرب حالة` to `حالة حرب`, 100% selectable Unicode replacing the rasterized scan, scientific fixes + Act I bonus scene).
-- `publish/Book-2-English-State-of-War.html` / `.pdf` — Book 2 English (*State of War*, post-envelope war chapters + *The Age of Machines* + *The Heist of the Ancient Residents* + *The Lost Books*).
+- `publish/Book-0-Arabic-الخلية-الأولى.html` / `.pdf` — **Book 0 · Arabic (*الخلية الأولى* — Genesis Prequel)** from 1 zygote cell (`التعداد السكّاني: واحد`) through 280 days to the first breath (also synced to root `جمهورية_الخلايا_الكتاب_صفر_الخلية_الأولى.pdf`).
+- `publish/Book-0-English-The-First-Cell.html` / `.pdf` — **Book 0 · English (*The First Cell* — Genesis Prequel)** in strict 4-voice Register A/B/C/Silence architecture (also synced to root `THE-REPUBLIC-OF-CELLS-Book-0-The-First-Cell-English.pdf`).
+- `publish/Book-1-Arabic-جمهورية-الخلايا.html` / `.pdf` — **Book 1 · Arabic** Complete Edition (also synced to root `جمهورية الخلايا — الطبعة الكاملة.pdf`).
+- `publish/Book-1-English-The-Republic-of-Cells.html` / `.pdf` — **Book 1 · English** Clean Publishable Edition (also synced to root `THE-REPUBLIC-OF-CELLS-English-Complete-v2.pdf`; 0 `U+FFFF` tofu, deduplicated, Silence II restored, Closing placed at end).
+- `publish/Book-2-Arabic-حالة-حرب.html` / `.pdf` — **Book 2 · Arabic (*حالة حرب* / *State of War*)**, 100% selectable Unicode, scientific fixes + Act I TNT bonus scene.
+- `publish/Book-2-English-State-of-War.html` / `.pdf` — **Book 2 · English (*State of War*)**, post-envelope war chapters + *The Age of Machines* + *The Heist of the Ancient Residents* + *The Lost Books*.
 
 ## License
 
