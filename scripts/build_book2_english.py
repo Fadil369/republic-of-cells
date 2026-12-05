@@ -116,6 +116,10 @@ def to_html(txt: str) -> str:
                 out.append(f'<h3 class="subhead">{html.escape(merged)}</h3>')
             else:
                 out.append(f"<p>{html.escape(merged)}</p>")
+    for idx, el in enumerate(out):
+        if el.startswith("<p>") and len(el) > 40 and re.match(r"<p>[A-Za-z]", el):
+            out[idx] = '<p class="lead">' + el[3:]
+            break
     return "\n".join(out)
 
 
@@ -175,80 +179,269 @@ def main():
 <style>
 :root {{
   --bg-page: #f6f1e7;
-  --blood-red: #8b1a1a;
+  --blood-red: #7f1717;
   --gold: #c4a35a;
-  --gold-muted: #8a7a52;
+  --gold-muted: #7d6738;
   --ink: #1a1410;
-  --ink-muted: #5c5448;
+  --ink-muted: #52483c;
   --cream: #efe7d5;
 }}
-@page {{ size: A5; margin: 2cm 2.1cm; }}
-@page cover {{ margin: 0; }}
-* {{ box-sizing: border-box; }}
-body {{
+@page {{
+  size: 148mm 210mm;
+  margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+  background: #f6f1e7;
+  @top-left {{ content: none; }}
+  @top-center {{ content: none; }}
+  @top-right {{ content: none; }}
+  @bottom-left {{ content: none; }}
+  @bottom-right {{ content: none; }}
+  @bottom-center {{
+    content: counter(page);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 8.5pt;
+    color: #7d6738;
+    letter-spacing: 0.08em;
+  }}
+}}
+@page cover {{
+  size: 148mm 210mm;
+  margin: 0;
+  background: #141315;
+  @top-left {{ content: none; }}
+  @top-center {{ content: none; }}
+  @top-right {{ content: none; }}
+  @bottom-left {{ content: none; }}
+  @bottom-center {{ content: none; }}
+  @bottom-right {{ content: none; }}
+}}
+@page frontmatter {{
+  size: 148mm 210mm;
+  margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+  background: #f6f1e7;
+  @top-left {{ content: none; }}
+  @top-center {{ content: none; }}
+  @top-right {{ content: none; }}
+  @bottom-left {{ content: none; }}
+  @bottom-center {{ content: none; }}
+  @bottom-right {{ content: none; }}
+}}
+* {{
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}}
+html, body {{
+  margin: 0;
+  padding: 0;
   font-family: Georgia, "Times New Roman", serif;
   background: var(--bg-page);
   color: var(--ink);
-  font-size: 11pt;
-  line-height: 1.75;
-  margin: 0;
+  font-size: 10.5pt;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
 }}
+
+/* Full-bleed obsidian-gold collector's cover */
 .cover {{
   page: cover;
-  height: 210mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2.5cm 2cm;
-  background: radial-gradient(ellipse at 30% 20%, rgba(139,26,26,0.08) 0%, transparent 55%),
-              radial-gradient(ellipse at 70% 80%, rgba(196,163,90,0.14) 0%, transparent 55%),
-              var(--bg-page);
+  position: relative;
+  width: 148mm;
+  height: 209.6mm;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #141315;
   page-break-after: always;
+  break-after: page;
 }}
-.cover .ornament {{ color: var(--gold); letter-spacing: 8px; font-size: 14pt; margin-bottom: 14px; }}
-.cover .vol {{ color: var(--gold-muted); font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }}
-.cover h1 {{ font-size: 28pt; color: var(--blood-red); margin: 0 0 8px 0; font-weight: normal; }}
-.cover .subtitle {{ font-size: 18pt; color: var(--ink); font-style: italic; margin-bottom: 12px; }}
-.cover .arabic-sub {{ font-size: 16pt; color: var(--gold-muted); margin-bottom: 24px; }}
-.cover .epigraph {{ font-style: italic; color: var(--ink-muted); font-size: 11.5pt; margin: 14px 0 32px 0; }}
-.cover .author {{ font-size: 13pt; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); }}
-.cover .edition {{ font-size: 9.5pt; color: var(--gold-muted); margin-top: 12px; letter-spacing: 1px; }}
-.toc-page {{ page-break-after: always; padding: 1cm 0; }}
-.toc-page h2 {{ color: var(--blood-red); text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }}
-.toc-page ol {{ line-height: 1.95; font-size: 10.5pt; }}
-.toc-page a {{ color: var(--ink); text-decoration: none; }}
-.chapter {{ page-break-before: always; }}
-.chapter-ornament {{ text-align: center; color: var(--gold); letter-spacing: 6px; margin-bottom: 8px; }}
-.chapter-title {{ color: var(--blood-red); text-align: center; font-size: 15.5pt; font-weight: normal; margin: 0 0 20px 0; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }}
-.subhead {{ color: var(--blood-red); font-size: 11.5pt; margin: 20px 0 8px 0; font-weight: bold; }}
-p {{ text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }}
+.cover-art {{
+  position: absolute;
+  top: -0.5mm;
+  left: -0.5mm;
+  width: 149mm;
+  height: 211mm;
+  object-fit: fill;
+  display: block;
+  z-index: 1;
+}}
+.cover-medallion {{
+  position: absolute;
+  top: 28.5%;
+  left: 48.0%;
+  transform: translate(-50%, -50%);
+  width: 58mm;
+  z-index: 2;
+  text-align: center;
+  padding: 3mm 2mm;
+}}
+.cover-medallion .vol {{
+  color: #dfc482;
+  font-size: 8pt;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}}
+.cover-medallion h1 {{
+  font-size: 18.5pt;
+  line-height: 1.16;
+  color: #f6f1e7;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px 0;
+  font-weight: normal;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}}
+.cover-medallion .subtitle {{
+  font-size: 14.5pt;
+  color: #e8d5a0;
+  font-style: italic;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}}
+.cover-medallion .cover-rule {{
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8d5a0, transparent);
+  margin: 7px auto 8px auto;
+}}
+.cover-medallion .author {{
+  font-size: 8.8pt;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #f6f1e7;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}}
+
+/* Table of Contents */
+.toc-page {{
+  page: frontmatter;
+  page-break-after: always;
+  break-after: page;
+  padding: 0.3cm 0 0 0;
+}}
+.toc-ornament {{
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 10pt;
+  margin-bottom: 6px;
+}}
+.toc-page h2 {{
+  color: var(--blood-red);
+  text-align: center;
+  font-size: 15pt;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 8px;
+  margin: 0 0 18px 0;
+}}
+.toc-page ol {{
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.9;
+  font-size: 9.8pt;
+}}
+.toc-page li {{
+  padding: 2.5px 0;
+  border-bottom: 1px dotted rgba(138, 122, 82, 0.25);
+}}
+.toc-page a {{
+  color: var(--ink);
+  text-decoration: none;
+}}
+
+/* Chapters & Interior Typography */
+.chapter {{
+  page-break-before: always;
+  break-before: page;
+}}
+.chapter-ornament {{
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 10pt;
+  margin-bottom: 6px;
+  break-after: avoid;
+  page-break-after: avoid;
+}}
+.chapter-title {{
+  color: var(--blood-red);
+  text-align: center;
+  font-size: 14.5pt;
+  font-weight: normal;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  margin: 0 0 18px 0;
+  border-bottom: 1px solid rgba(196, 163, 90, 0.7);
+  padding-bottom: 9px;
+  break-after: avoid;
+  page-break-after: avoid;
+}}
+.subhead {{
+  color: var(--blood-red);
+  font-size: 10.6pt;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  margin: 18px 0 8px 0;
+  font-weight: bold;
+  break-after: avoid;
+  page-break-after: avoid;
+}}
+p {{
+  text-align: justify;
+  text-indent: 1.25em;
+  margin: 0 0 0.62em 0;
+  orphans: 3;
+  widows: 3;
+  hyphens: auto;
+}}
+p.lead,
+.subhead + p,
+.register-box + p {{
+  text-indent: 0;
+}}
+p.lead::first-letter {{
+  float: left;
+  font-size: 3.05em;
+  line-height: 0.82;
+  padding-right: 6px;
+  padding-top: 3px;
+  color: var(--blood-red);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}}
 .register-box {{
-  font-family: "Courier New", monospace;
-  font-size: 9pt;
-  line-height: 1.5;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 8.6pt;
+  line-height: 1.52;
   background: var(--cream);
-  border-left: 3px solid var(--blood-red);
-  padding: 10px 14px;
+  border: 1px solid rgba(196, 163, 90, 0.55);
+  border-left: 3.5px solid var(--blood-red);
+  box-shadow: inset 0 0 0 2px var(--bg-page);
+  padding: 10px 13px;
   margin: 14px 0;
   text-align: left;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }}
 </style>
 </head>
 <body>
 <section class="cover">
-  <div class="ornament">✦ ✦ ✦</div>
-  <div class="vol">Volume II</div>
-  <h1>The Republic of Cells</h1>
-  <div class="subtitle">State of War</div>
-  <div class="arabic-sub" dir="rtl">جمهورية الخلايا — الجزء الثاني: حالة حرب</div>
-  <div class="epigraph">“Nobody knows the whole story.”</div>
-  <div class="author">Dr. Mohamed El Fadil, MD</div>
-  <div class="edition">Book II · Clean Publishable English Edition · 2026</div>
+  <img class="cover-art" src="covers/book2-english-cover.jpg" alt="" />
+  <div class="cover-medallion">
+    <div class="vol">Volume II</div>
+    <h1>The Republic<br>of Cells</h1>
+    <div class="subtitle">State of War</div>
+    <div class="cover-rule"></div>
+    <div class="author">Dr. Mohamed El Fadil, MD</div>
+  </div>
 </section>
 
 <section class="toc-page">
+  <div class="toc-ornament">✦ ✦ ✦</div>
   <h2>Contents</h2>
   <ol>
     {toc_html}

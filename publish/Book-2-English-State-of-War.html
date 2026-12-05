@@ -6,80 +6,269 @@
 <style>
 :root {
   --bg-page: #f6f1e7;
-  --blood-red: #8b1a1a;
+  --blood-red: #7f1717;
   --gold: #c4a35a;
-  --gold-muted: #8a7a52;
+  --gold-muted: #7d6738;
   --ink: #1a1410;
-  --ink-muted: #5c5448;
+  --ink-muted: #52483c;
   --cream: #efe7d5;
 }
-@page { size: A5; margin: 2cm 2.1cm; }
-@page cover { margin: 0; }
-* { box-sizing: border-box; }
-body {
+@page {
+  size: 148mm 210mm;
+  margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+  background: #f6f1e7;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+  @bottom-center {
+    content: counter(page);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 8.5pt;
+    color: #7d6738;
+    letter-spacing: 0.08em;
+  }
+}
+@page cover {
+  size: 148mm 210mm;
+  margin: 0;
+  background: #141315;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+@page frontmatter {
+  size: 148mm 210mm;
+  margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+  background: #f6f1e7;
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+html, body {
+  margin: 0;
+  padding: 0;
   font-family: Georgia, "Times New Roman", serif;
   background: var(--bg-page);
   color: var(--ink);
-  font-size: 11pt;
-  line-height: 1.75;
-  margin: 0;
+  font-size: 10.5pt;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Full-bleed obsidian-gold collector's cover */
 .cover {
   page: cover;
-  height: 210mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2.5cm 2cm;
-  background: radial-gradient(ellipse at 30% 20%, rgba(139,26,26,0.08) 0%, transparent 55%),
-              radial-gradient(ellipse at 70% 80%, rgba(196,163,90,0.14) 0%, transparent 55%),
-              var(--bg-page);
+  position: relative;
+  width: 148mm;
+  height: 209.6mm;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #141315;
   page-break-after: always;
+  break-after: page;
 }
-.cover .ornament { color: var(--gold); letter-spacing: 8px; font-size: 14pt; margin-bottom: 14px; }
-.cover .vol { color: var(--gold-muted); font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
-.cover h1 { font-size: 28pt; color: var(--blood-red); margin: 0 0 8px 0; font-weight: normal; }
-.cover .subtitle { font-size: 18pt; color: var(--ink); font-style: italic; margin-bottom: 12px; }
-.cover .arabic-sub { font-size: 16pt; color: var(--gold-muted); margin-bottom: 24px; }
-.cover .epigraph { font-style: italic; color: var(--ink-muted); font-size: 11.5pt; margin: 14px 0 32px 0; }
-.cover .author { font-size: 13pt; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); }
-.cover .edition { font-size: 9.5pt; color: var(--gold-muted); margin-top: 12px; letter-spacing: 1px; }
-.toc-page { page-break-after: always; padding: 1cm 0; }
-.toc-page h2 { color: var(--blood-red); text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }
-.toc-page ol { line-height: 1.95; font-size: 10.5pt; }
-.toc-page a { color: var(--ink); text-decoration: none; }
-.chapter { page-break-before: always; }
-.chapter-ornament { text-align: center; color: var(--gold); letter-spacing: 6px; margin-bottom: 8px; }
-.chapter-title { color: var(--blood-red); text-align: center; font-size: 15.5pt; font-weight: normal; margin: 0 0 20px 0; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }
-.subhead { color: var(--blood-red); font-size: 11.5pt; margin: 20px 0 8px 0; font-weight: bold; }
-p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
+.cover-art {
+  position: absolute;
+  top: -0.5mm;
+  left: -0.5mm;
+  width: 149mm;
+  height: 211mm;
+  object-fit: fill;
+  display: block;
+  z-index: 1;
+}
+.cover-medallion {
+  position: absolute;
+  top: 28.5%;
+  left: 48.0%;
+  transform: translate(-50%, -50%);
+  width: 58mm;
+  z-index: 2;
+  text-align: center;
+  padding: 3mm 2mm;
+}
+.cover-medallion .vol {
+  color: #dfc482;
+  font-size: 8pt;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}
+.cover-medallion h1 {
+  font-size: 18.5pt;
+  line-height: 1.16;
+  color: #f6f1e7;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px 0;
+  font-weight: normal;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+.cover-medallion .subtitle {
+  font-size: 14.5pt;
+  color: #e8d5a0;
+  font-style: italic;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+.cover-medallion .cover-rule {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8d5a0, transparent);
+  margin: 7px auto 8px auto;
+}
+.cover-medallion .author {
+  font-size: 8.8pt;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #f6f1e7;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}
+
+/* Table of Contents */
+.toc-page {
+  page: frontmatter;
+  page-break-after: always;
+  break-after: page;
+  padding: 0.3cm 0 0 0;
+}
+.toc-ornament {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 10pt;
+  margin-bottom: 6px;
+}
+.toc-page h2 {
+  color: var(--blood-red);
+  text-align: center;
+  font-size: 15pt;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 8px;
+  margin: 0 0 18px 0;
+}
+.toc-page ol {
+  margin: 0;
+  padding-left: 1.4em;
+  line-height: 1.9;
+  font-size: 9.8pt;
+}
+.toc-page li {
+  padding: 2.5px 0;
+  border-bottom: 1px dotted rgba(138, 122, 82, 0.25);
+}
+.toc-page a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Chapters & Interior Typography */
+.chapter {
+  page-break-before: always;
+  break-before: page;
+}
+.chapter-ornament {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 10pt;
+  margin-bottom: 6px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.chapter-title {
+  color: var(--blood-red);
+  text-align: center;
+  font-size: 14.5pt;
+  font-weight: normal;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  margin: 0 0 18px 0;
+  border-bottom: 1px solid rgba(196, 163, 90, 0.7);
+  padding-bottom: 9px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.subhead {
+  color: var(--blood-red);
+  font-size: 10.6pt;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  margin: 18px 0 8px 0;
+  font-weight: bold;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+p {
+  text-align: justify;
+  text-indent: 1.25em;
+  margin: 0 0 0.62em 0;
+  orphans: 3;
+  widows: 3;
+  hyphens: auto;
+}
+p.lead,
+.subhead + p,
+.register-box + p {
+  text-indent: 0;
+}
+p.lead::first-letter {
+  float: left;
+  font-size: 3.05em;
+  line-height: 0.82;
+  padding-right: 6px;
+  padding-top: 3px;
+  color: var(--blood-red);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
 .register-box {
-  font-family: "Courier New", monospace;
-  font-size: 9pt;
-  line-height: 1.5;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 8.6pt;
+  line-height: 1.52;
   background: var(--cream);
-  border-left: 3px solid var(--blood-red);
-  padding: 10px 14px;
+  border: 1px solid rgba(196, 163, 90, 0.55);
+  border-left: 3.5px solid var(--blood-red);
+  box-shadow: inset 0 0 0 2px var(--bg-page);
+  padding: 10px 13px;
   margin: 14px 0;
   text-align: left;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 </style>
 </head>
 <body>
 <section class="cover">
-  <div class="ornament">✦ ✦ ✦</div>
-  <div class="vol">Volume II</div>
-  <h1>The Republic of Cells</h1>
-  <div class="subtitle">State of War</div>
-  <div class="arabic-sub" dir="rtl">جمهورية الخلايا — الجزء الثاني: حالة حرب</div>
-  <div class="epigraph">“Nobody knows the whole story.”</div>
-  <div class="author">Dr. Mohamed El Fadil, MD</div>
-  <div class="edition">Book II · Clean Publishable English Edition · 2026</div>
+  <img class="cover-art" src="covers/book2-english-cover.jpg" alt="" />
+  <div class="cover-medallion">
+    <div class="vol">Volume II</div>
+    <h1>The Republic<br>of Cells</h1>
+    <div class="subtitle">State of War</div>
+    <div class="cover-rule"></div>
+    <div class="author">Dr. Mohamed El Fadil, MD</div>
+  </div>
 </section>
 
 <section class="toc-page">
+  <div class="toc-ornament">✦ ✦ ✦</div>
   <h2>Contents</h2>
   <ol>
     <li><a href="#act1-cancer-stem">Act I · Chapter 1 — The Cancer Stem</a></li>
@@ -100,7 +289,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <div class="chapter-ornament">✦ ✦ ✦</div>
   <h2 class="chapter-title">Act I · Chapter 1 — The Cancer Stem</h2>
   
-  <p>Chapter 5f — The Cancer Stem I This is what maintenance looks like when the thing being maintained is never used. The first wrong signal arrives at 03:17. Wrong is a relative term. In the Republic’s vast signaling network — the cytokines, the chemokines, the growth factors, the hormones, the neurotransmitters, the thousands of molecular messages that constitute the Republic’s language — every signal is, in isolation, legitimate. Every signal is a molecule that binds to a receptor, and every receptor binding produces a conformational change, and every conformational change initiates a cascade, and every cascade produces a response. The chemistry is indifferent to intention. A signal that says divide and a signal that says stop dividing are both just proteins, just shapes, just locks and keys.</p>
+  <p class="lead">Chapter 5f — The Cancer Stem I This is what maintenance looks like when the thing being maintained is never used. The first wrong signal arrives at 03:17. Wrong is a relative term. In the Republic’s vast signaling network — the cytokines, the chemokines, the growth factors, the hormones, the neurotransmitters, the thousands of molecular messages that constitute the Republic’s language — every signal is, in isolation, legitimate. Every signal is a molecule that binds to a receptor, and every receptor binding produces a conformational change, and every conformational change initiates a cascade, and every cascade produces a response. The chemistry is indifferent to intention. A signal that says divide and a signal that says stop dividing are both just proteins, just shapes, just locks and keys.</p>
 <p>Chapter 5f — The Cancer Stem The wrongness is not in the signal. It is in the context. The cell that receives the signal is a stem cell. Not a quiescent one — not one of the sleeping vaults of Chapter 5e — but an active one, a cell that is already in the process of dividing, already in the process of narrowing its library, already in the process of committing to a lineage. It is in the Republic’s intestinal crypt — one of the deepest recesses of the Republic’s inner lining, the place where the Republic meets the outside world, where food is processed, where the boundary between self and not-self is maintained by a thin layer of epithelial cells that are among the most rapidly replaced citizens in the Republic. The crypt stem cell — let us call it Lgr5+, for this is the molecular marker that identifies it, the flag that it flies from its surface — is receiving the normal signals. The Wnt signal, which says remain a stem cell. The Notch signal, which says do not differentiate yet. The BMP signal, which says begin to differentiate. These signals are in balance. They are the Republic’s way of managing the crypt: keeping a pool of stem cells at the ready, deploying differentiated cells as needed, maintaining the intestinal lining in a state of perpetual renewal. But on this night — at 03:17 Republic Standard Time — something goes wrong. The wrongness is small. A single nucleotide in the gene that encodes the Wnt receptor is mutated. Not destroyed — mutated. The receptor is still produced. It still folds. It still sits in the cell membrane, waiting for the Wnt signal.</p>
 <p>But when the Wnt signal arrives, the receptor responds differently. Instead of producing a calibrated response — remain a stem cell, but prepare for eventual differentiation — it produces an amplified response. The signal is turned up. The volume is increased. The message, which should say stay, now says STAY. This is not, in itself, catastrophic. Amplified signals happen all the time in the Republic. The Republic has error-correction mechanisms, feedback loops, dampening systems that compensate for signal noise. A single amplified signal is noted, compensated, and filed. But the amplification changes something in the cell. The library, which should be beginning to narrow — should be sealing the chapters that are not relevant to the intestinal lineage — remains open. The Wnt signal, amplified to its new volume, overrides the narrowing signals. It says, in effect: Do not choose. Do not commit. Stay whole. The cell does not know this is happening. It does not know it is receiving an amplified signal. It does not know that the other cells in the crypt are narrowing their libraries while it is not. It does not know that it is becoming something different from its neighbors. It knows nothing. It responds to the signals it receives, as all cells do, and the signals it receives say: Keep the library open. Keep dividing. Do not narrow. And so it divides. And the daughters divide. And the granddaughters divide. And the library, in each generation, remains open.</p>
 <p>Chapter 5f — The Cancer Stem REPUBLIC BROADCAST · INTESTINAL CRYPT FRE- QUENCY All is well. The lining is renewed. The crypts are maintained. The stem cells are in balance. The Republic does not notice the cell that is not narrowing. The Republic does not notice because the Republic has no mechanism for noticing.</p>
@@ -120,7 +309,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <h2 class="chapter-title">Act I · Chapter 2 — The Treaty</h2>
   
   <h3 class="subhead">CHAPTER 7g — The Treaty</h3>
-<p>I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We interrupt your scheduled programming to bring you an announcement of profound structural significance. The Republic has entered into a relationship — we will not call it peace, for peace implies negotiation, and there has been no negotiation — with an entity that has established itself within our sovereign borders. This entity, which we have designated Rogue, now operates what can only be described as a parallel state. It has its own infrastructure. Its own supply lines. Its own immune policy. Its own metabolic law. Its own territory, carved not by conquest but by growth — the kind of growth that does not ask permission, that does not recognize borders, that does not acknowledge the Republic’s existence except as raw material. We did not authorize this. Rogue did not request authorization. And yet — and this is the detail that should concern every citizen — the Republic’s own institutions built Rogue’s infrastructure for it.</p>
+<p class="lead">I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We interrupt your scheduled programming to bring you an announcement of profound structural significance. The Republic has entered into a relationship — we will not call it peace, for peace implies negotiation, and there has been no negotiation — with an entity that has established itself within our sovereign borders. This entity, which we have designated Rogue, now operates what can only be described as a parallel state. It has its own infrastructure. Its own supply lines. Its own immune policy. Its own metabolic law. Its own territory, carved not by conquest but by growth — the kind of growth that does not ask permission, that does not recognize borders, that does not acknowledge the Republic’s existence except as raw material. We did not authorize this. Rogue did not request authorization. And yet — and this is the detail that should concern every citizen — the Republic’s own institutions built Rogue’s infrastructure for it.</p>
 <p>Chapter 7f — The Immune Response Let us repeat that, because it is the kind of sentence that, if delivered poorly, sounds like conspiracy. It is not conspiracy. It is worse than conspiracy. It is cooperation without coordination. It is a system so committed to its own protocols that when a rogue signal arrives wearing the right uniform, the system builds it a highway. Consider the blood vessels. The Republic’s circulatory system — that magnificent network of arteries, veins, and capillaries that delivers oxygen and nutrients to every citizen — has sprouted new branches to feed Rogue’s colony. These branches did not grow because Rogue ordered them. They grew because Rogue’s daughters released a molecule called VEGF — Vascular Endothelial Growth Factor — and the Republic’s endothelial cells, those citizens whose entire purpose is to build and maintain blood vessels, responded to this molecule exactly as they were designed to respond. They divided. They migrated. They formed tubes. They connected to the existing circulatory network. They built highways to the enemy, and they did it with the same eﬀiciency and dedication with which they build highways to every other tissue in the Republic. Consider the immune system. The Republic’s sentinels — the T-cells, the macrophages, the dendritic cells — have arrived at Rogue’s microenvironment and stood down. Not because they were defeated. Not because they were bribed. But because Rogue’s microenvironment produces signals — IL-10, TGF-beta, CTLA-4 ligands — that are identical to</p>
 <p>the signals produced by the Republic’s own regulatory mechanisms. These signals say: the emergency is over. The wound is healing. Stand down. And the sentinels, being citizens, being obedient, being trained to obey these signals, stand down. Consider the metabolism. Rogue’s daughters consume glucose at a rate that would be parasitic if it were not so eﬀicient. They consume it through a process the Republic’s biochemists call the Warburg Effect — a metabolic pathway that is less eﬀicient per glucose molecule but faster, producing energy quickly enough to sustain division rates that the Republic’s normal cells cannot match. The lactate produced by this process acidifies the local environment, creating conditions that further suppress immune function and further favor Rogue’s growth. This is the state of affairs. This is the Treaty. Not a treaty of words — no one sat at a table — but a treaty of infrastructure. Of shared blood supply. Of mutual immune suppression. Of metabolic compromise. A treaty that emerged not from negotiation but from protocol — from the Republic’s own inviolable rules being followed perfectly, in the service of something that should not exist. We will now describe how this happened. We will describe it calmly. We will describe it in terms that every citizen — from the youngest Platelet to the eldest Memory Cell — can understand. And then we will tell you what it means.</p>
 <p>Chapter 7f — The Immune Response What it means is that the Republic may already be over. Not destroyed — over. Completed. Replaced by something that has no name yet, because the thing that replaces a republic does not announce itself. It simply becomes the infrastructure, and one day the citizens look up and realize they are living inside a different country. Good evening. Stay at your posts.</p>
@@ -151,7 +340,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <h2 class="chapter-title">Act II · Chapter 1 — The Chemotherapy</h2>
   
   <h3 class="subhead">CHAPTER 7h — The Chemotherapy</h3>
-<p>I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We have an announcement of the highest priority. A chemical agent has been introduced into the Republic’s bloodstream from outside. We do not know where outside is. We do not know what outside means. We know only that a substance — a molecule, a poison, a weapon — has arrived in our river system, and it is dissolving everything it touches. The chemical is called — in the language of outside, which we do not speak but which we have been forced to learn — chemotherapy. It is a word that means chemical therapy. It is a word that means healing through destruction. It is a word that means we will burn the village to save it. We will now describe what this chemical does. We will describe it in terms that are technically accurate and emotionally devastating. The chemical targets fast-dividing cells. It does not distinguish between Rogue and Republic. It does not carry a dossier. It does not check identification. It does not care. It is a saturation weapon — a weapon that kills everything</p>
+<p class="lead">I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We have an announcement of the highest priority. A chemical agent has been introduced into the Republic’s bloodstream from outside. We do not know where outside is. We do not know what outside means. We know only that a substance — a molecule, a poison, a weapon — has arrived in our river system, and it is dissolving everything it touches. The chemical is called — in the language of outside, which we do not speak but which we have been forced to learn — chemotherapy. It is a word that means chemical therapy. It is a word that means healing through destruction. It is a word that means we will burn the village to save it. We will now describe what this chemical does. We will describe it in terms that are technically accurate and emotionally devastating. The chemical targets fast-dividing cells. It does not distinguish between Rogue and Republic. It does not carry a dossier. It does not check identification. It does not care. It is a saturation weapon — a weapon that kills everything</p>
 <p>Chapter 7f — The Immune Response that is dividing, on the assumption that Rogue divides faster than most Republic citizens, and therefore Rogue will die first. Rogue will die. Some of Rogue will die. But the Republic’s fastest-dividing citizens will also die. And they will die in enormous numbers. The Hair Follicle Cells — those citizens responsible for the Republic’s external fiber production — will die. The Republic will go bald. This is not a metaphor. This is a literal description of structural collapse in the follicular district. The keratinocytes — those tireless cells that divide and differentiate and produce the keratin fibers that protect the Republic’s surface — will be destroyed by the same chemical that destroys Rogue. The Republic will wear its destruction on its skin. The Gut Lining Cells — the epithelial citizens of the intestinal district, those who absorb nutrients, who stand at the border between the Republic and the outside, who process the raw materials that keep every citizen alive — will die. The Republic will lose its ability to feed itself. Nausea will become the new baseline. Food will become an enemy. The villi — those finger-like projections that increase surface area, that make absorption possible, that are essential to the Republic’s survival — will atrophy. The crypts — those deep pockets where stem cells reside, where new epithelial citizens are born — will be emptied. The border will thin. Then erode. Then fail.</p>
 <p>The Bone Marrow Cells — the hematopoietic citizens, those who produce other citizens, the stem cells, the progenitors, the future of the Republic — will die. The Republic will lose its ability to replenish itself. Blood cell production will collapse. Immune function will collapse. The Republic will be defenseless — killed by the weapon designed to save it. And through all of this — through the nausea, the hair loss, the immunosuppression, the fatigue, the neuropathy, the mucositis, the everything — Rogue will also be dying. Rogue’s fast-dividing daughters will be torn apart by the same chemical. Their DNA will be damaged beyond repair — crosslinked, fragmented, ruined. Their mitotic spindles will collapse. Their cell membranes will rupture. Their nuclei will fragment. The hum — that low vibration that has defined Rogue’s microenvironment — will diminish. But not all of them. Some of Rogue’s daughters carry mutations — secondary mutations, acquired in the chaos of uncontrolled division, mutations born of entropy — that make them resistant. These daughters have efflux pumps, molecular squeegees embedded in their membranes that push the chemical back out before it can do its work. These daughters have DNA repair mechanisms that the Republic’s own citizens do not possess — mechanisms born of the same chaos that created Rogue in the first place. These daughters have learned, in the only way a cell can learn — through survival, through selection, through the</p>
 <p>Chapter 7f — The Immune Response brutal arithmetic of who lives and who dies — to refuse treatment. These daughters will survive. The Republic will not know this. The Republic will believe — will be told, by the Spokesperson, who will be told by outside — that the chemical has worked. That Rogue is dead. That the Treaty is dissolved. That the Republic is saved. The Republic will be wrong. We have filed this under: Friendly Fire. Good evening. Stay at your posts. If you can still stand.</p>
@@ -169,7 +358,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <div class="chapter-ornament">✦ ✦ ✦</div>
   <h2 class="chapter-title">Act II · Chapter 2 — The Fever War</h2>
   
-  <p>Chapter 3f — The Fever War [ BROADCAST · Republic Emergency Frequency · Prior- ity: Absolute ] — citizens of the Republic — — effective immediately — — the thermostat has been raised — — this is not malfunction —</p>
+  <p class="lead">Chapter 3f — The Fever War [ BROADCAST · Republic Emergency Frequency · Prior- ity: Absolute ] — citizens of the Republic — — effective immediately — — the thermostat has been raised — — this is not malfunction —</p>
 <p>Chapter 3f — The Fever War — this is policy — — endure — The signal came from the deep interior, from the chamber that governed all heat, all rhythm, all cycles of waking and surrender. It came from the hypothalamus — that ancient bony node of governance lodged in the Republic’s most protected quarter, behind barriers of bone and membrane and fluid, where no invader had ever reached, where no citizen of the outer provinces had ever set foot. The hypothalamus did not speak often. It did not need to. It was the thermostat. It was the clock. It was the final authority on temperature, and temperature, in the Republic, was the difference between peace and annihilation. The order was simple. It had always been simple. Every citizen of the Republic carried it in their membrane, in the architecture of their receptors, in the deepest grooves of their DNA: when the enemy enters, raise the heat. The order did not come from the Sentinel. It did not come from the lymphatic command. It came from the thermostat itself, and the thermostat answered to no one except the</p>
 <p>Republic’s most fundamental calculus — the calculus of survival at any cost. The temperature rose. Not slowly. Not gently. The hypothalamus had calculated the enemy’s tolerance, had read the reports from the Sentinel’s forward observers, had analyzed the protein structures of the invader and determined its breaking point. The enemy — the bacterium, the virus, the rogue prion, whatever shape the un-self had taken this time — thrived at the Republic’s normal operating temperature. It had evolved for that temperature. It had been born in a world of thirty-seven degrees, and at thirty-seven degrees it multiplied with the ease of a well-fed colony, dividing and conquering and consuming the Republic’s resources as if they had been left on its doorstep for the taking. The thermostat’s logic was ruthless and clean: if the enemy thrives at normal temperature, make the temperature abnormal. Thirty-eight degrees. Thirty-nine. Forty. The Republic began to burn. Citizens felt it first as a tremor — a vibration in the fluid that surrounded them, a wrongness in the chemical composition of the plasma. The epithelial cells of the skin, those tireless border guards who had stood at the Republic’s outer wall for the entirety of their short lives, felt the heat rising through the tissue beneath them. They</p>
 <p>Chapter 3f — The Fever War did not understand. They had not been consulted. No broadcast had reached them explaining the strategy, the calculus, the cold arithmetic of self-destruction in service of survival. They only knew that the world was getting hotter, and that heat, in their experience, meant danger. The macrophages understood. The Sentinel understood. They had fought enough wars to recognize the thermostat’s signature, to read the rising temperature not as catastrophe but as weapon. The macrophages — those vast, amoebic soldiers who consumed the enemy whole — found their enzymes working faster in the heat, their phagocytic appetite sharpened. The neutrophils, those suicidal first responders who exploded themselves to form the nets that trapped invaders, found their explosive chemistry accelerated. The complement cascade, that ancient series of protein reactions that punched holes in enemy membranes, ran hotter, faster, more lethal. The enemy, meanwhile, was dying. Not all at once. Not dramatically. But the bacterium’s proteins — those exquisitely folded machines that allowed it to move, to feed, to reproduce, to evade — began to unfold. Denature. Lose their shape. A protein is a sculpture held together by the weakest of bonds — hydrogen bonds, van der Waals forces, the gentle attraction of one amino acid to its neighbor across a chain of hundreds. At thirty-seven degrees, these bonds held. At forty, they did not. The enemy’s enzymes lost their catalytic grace. Its membrane proteins, those molecular</p>
@@ -187,7 +376,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <h2 class="chapter-title">Act III · Chapter 1 — The Remission</h2>
   
   <h3 class="subhead">CHAPTER 7i — The Remission</h3>
-<p>I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We bring you news of a triumph. The Republic has entered a period of remission. The chemical intervention — the therapy, the treatment, the cure — has succeeded. Rogue is gone. The Treaty is dissolved. The Republic is healing. We say this with confidence. We say this because outside has confirmed it. The scans show no mass. The blood tests show no markers. The imaging shows no anomaly. The Republic is clean. The Republic is whole. The Republic has survived. The Spokesperson has spoken to outside — to the great intelligence that administers the chemical, that monitors the Republic from beyond its borders, that decides — and outside has said: You are in remission. This is good news. This is a victory. Celebrate. The Republic celebrates. The Hair Follicle cells begin to regenerate — slowly, tentatively, like grass growing through concrete. The first fibers are thin, wispy, fragile — but they are fibers, and they are growing, and the Republic</p>
+<p class="lead">I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We bring you news of a triumph. The Republic has entered a period of remission. The chemical intervention — the therapy, the treatment, the cure — has succeeded. Rogue is gone. The Treaty is dissolved. The Republic is healing. We say this with confidence. We say this because outside has confirmed it. The scans show no mass. The blood tests show no markers. The imaging shows no anomaly. The Republic is clean. The Republic is whole. The Republic has survived. The Spokesperson has spoken to outside — to the great intelligence that administers the chemical, that monitors the Republic from beyond its borders, that decides — and outside has said: You are in remission. This is good news. This is a victory. Celebrate. The Republic celebrates. The Hair Follicle cells begin to regenerate — slowly, tentatively, like grass growing through concrete. The first fibers are thin, wispy, fragile — but they are fibers, and they are growing, and the Republic</p>
 <p>Chapter 7f — The Immune Response takes this as proof that it is healing. The Gut Lining cells begin to proliferate — the crypts reactivating, the stem cells remembering how to divide, the villi rebuilding themselves one cell at a time. The first absorptions are tentative — the nutrients pass through the thin epithelium slowly, reluctantly, as if the gut remembers what happened the last time it tried to absorb. But it absorbs. And the Republic feeds. And the Republic grows. The Bone Marrow begins to produce — new Red Blood Cells, new White Blood Cells, new Platelets, the Republic’s future rebooting. The first cells to emerge from the recovering marrow are young — too young, too new, cells that have not yet been fully educated, that carry the naive optimism of citizens who have never seen war. They enter the bloodstream and they marvel at it — at the river, at the current, at the sheer size of the Republic — and they do not know that the river carried poison, that the current carried death, that the Republic they are entering is smaller than the one that existed before. The immune system rebuilds. The Enforcers return to patrol. The Sentinels resume their watch. The Memory Cells — those veterans of the chemical war, those citizens who remember the taste of the poison, who remember the silence of the marrow — begin to encode their experience, to store it, to prepare the Republic for next time. There will not be a next time, the Spokesperson says. The cancer is beaten. The Republic is healed. The Treaty is dissolved. Rogue is dead.</p>
 <p>The Republic believes this. The Republic needs to believe this. The Republic has been through hell — through nausea and hair loss and immunosuppression and fatigue and neuropathy and mucositis and fear — and it needs to believe that the suffering meant something. That the chemical was not just poison but salvation. That the Republic was not just attacked but saved. That the burning was not destruction but purification. And so the Republic believes. And for weeks — for months — for years, in some cases — the belief holds. The scans remain clean. The blood tests remain normal. The Republic grows. The Republic heals. The Republic forgets. The Republic returns to its routines — to its checkpoints, to its contact inhibition, to its orderly division and orderly death — and the Treaty becomes a memory, and the chemical becomes a story, and Rogue becomes a lesson that the Republic has learned. But in the deep tissue — in the marrow, in the connective tissue, in the quiet places where the chemical’s concentration was lowest — Rogue’s daughters wait. They do not divide. They do not signal. They do not do anything. They are dormant. They are quiescent. They are patient. They are the most patient things in the Republic — more patient than Memory Cells, more patient than stem cells, more patient than the Republic itself. They are patient because they have nothing to lose. They are patient because they have already survived the worst the Republic</p>
 <p>Chapter 7f — The Immune Response could do. They are patient because patience is not a virtue for them — it is a strategy. They have survived the chemical. They have survived the Republic’s immune system. They have survived everything the Republic and outside could throw at them. And they are still alive. They are waiting for the right signal. They do not know what the signal is. They do not think about what the signal is. They are cells. They do not think. They respond. And when the signal comes — whatever it is, whenever it arrives — they will respond. They will begin to divide. They will begin to build. They will begin the Treaty again. The Spokesperson says: We have beaten the cancer. The Oﬀice of the Spokesperson files this under: False Peace. Good evening. Stay at your posts. The Republic is healing. The Republic is always healing. The Republic has never stopped healing. The Republic is defined by healing. And one day, the Republic will heal itself into a new catastrophe, and the Spokesperson will broadcast again, and the cycle will continue, and the Republic will call it news.</p>
@@ -203,7 +392,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <div class="chapter-ornament">✦ ✦ ✦</div>
   <h2 class="chapter-title">Act III · Chapter 2 — The Transplant</h2>
   
-  <p>Chapter 3h — The Transplant [ BROADCAST · Republic Emergency Frequency · Prior- ity: Unprecedented ] — citizens — — an entity has entered the Republic — — it is alive — — it is not ours —</p>
+  <p class="lead">Chapter 3h — The Transplant [ BROADCAST · Republic Emergency Frequency · Prior- ity: Unprecedented ] — citizens — — an entity has entered the Republic — — it is alive — — it is not ours —</p>
 <p>Chapter 3h — The Transplant — it bears a flag we do not recognize — — it is keeping us alive — — stand by for further instructions — — stand by — The entity arrived in darkness. Not the darkness of the Republic’s exterior — not the literal absence of light in the gut or the lung or the deep tissue where no photon ever reached. The darkness of ignorance. The Republic did not know the entity was coming. The Sentinel did not know. The hypothalamus, the lymph nodes, the spleen, the bone marrow — none of the Republic’s organs of governance had been consulted. The entity was delivered by hands the Republic could not see, through a wound the Republic did not understand, into a cavity the Republic did not know had been opened.</p>
 <p>It was an organ. A piece of another Republic — or rather, a piece of a Republic that no longer existed. A kidney. A liver. A heart. The Sentinel’s records were unclear on the specific tissue type, because the Sentinel had never encountered anything like this before. The entity was not a pathogen. It was not a bacterium, not a virus, not a rogue prion or a misfolded protein or a cancerous cell that had forgotten the Republic’s laws of growth. It was a citizen — a citizen from a foreign polity, a citizen that had been born and raised and trained in a Republic with a different flag, a different MHC, a different molecular identity. It was a transplant. The Sentinel read the flag. The MHC class I markers on the entity’s surface were wrong — not wrong in the sense of damaged or malformed, but wrong in the sense of foreign. The antigen-presenting molecules displayed peptides that the Sentinel’s T-cells had never seen. The HLA type — that molecular fingerprint that identified every citizen of every Republic — did not match. The entity was, in the most fundamental biochemical sense, not-self. The scripture activated. The Sentinel had read the scripture ten thousand times. It had read it in the quiet of routine surveillance, when no enemy was near. It had read it in the chaos of active infection, when the Republic’s borders were breached and the enemy poured in like water through a broken dam. It had read it in the fever wars, in the controlled demolitions,</p>
 <p>Chapter 3h — The Transplant in the practice wars against the dead. The scripture was simple. The scripture was absolute. The scripture said: There is an Enemy. The Enemy bears the flag of the un-self. The Republic must respond. The Sentinel mobilized. The cytotoxic T-cells — those assassins, those precision weapons that killed by injecting perforin and granzymes into the membranes of foreign cells — were activated. The NK cells, those innate sentinels that required no prior exposure, no antigen presentation, no costimulatory signal, recognized the missing self-markers on the entity’s surface and prepared to kill. The macrophages, those voracious consumers, oriented themselves toward the foreign tissue and began to extend their pseudopods. The Republic’s immune army was mobilizing to destroy the only thing keeping it alive. [ LOG · Sentinel Strategic Archive · Transplant Case File #1 ] TIMESTAMP: Republic Year 12, Cycle 097, Hour 02:33:18</p>
@@ -222,7 +411,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <h2 class="chapter-title">Act IV · Chapter 1 — The Metastasis</h2>
   
   <h3 class="subhead">CHAPTER 7j — The Metastasis</h3>
-<p>I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We have an announcement. We do not know how to classify this announcement. We have searched our filing system and we have found no precedent. We will describe what has happened and we will allow you to draw your own conclusions, though we warn you: the conclusions are not good. Rogue’s daughters — the survivors, the resistant, the waiting — have entered the bloodstream. We will repeat this: Rogue’s daughters have entered the bloodstream. They have entered the same river that carries the Red Blood Cells. The same river that carries the Platelets. The same river that carries the immune citizens on their patrols. The same river that Ery — the old Red Blood Cell, the one who remembers the marrow — has traveled for one hundred and twenty days. They are in the river. And the river has carried them away.</p>
+<p class="lead">I. Broadcast Register Citizens of the Republic. This is the Spokesperson. We have an announcement. We do not know how to classify this announcement. We have searched our filing system and we have found no precedent. We will describe what has happened and we will allow you to draw your own conclusions, though we warn you: the conclusions are not good. Rogue’s daughters — the survivors, the resistant, the waiting — have entered the bloodstream. We will repeat this: Rogue’s daughters have entered the bloodstream. They have entered the same river that carries the Red Blood Cells. The same river that carries the Platelets. The same river that carries the immune citizens on their patrols. The same river that Ery — the old Red Blood Cell, the one who remembers the marrow — has traveled for one hundred and twenty days. They are in the river. And the river has carried them away.</p>
 <p>Chapter 7f — The Immune Response Away from the primary site. Away from the Treaty’s ruins. Away from the chemical’s memory. Away from the immune system’s diminished but still-functional surveillance. The river has carried them to a distant organ. We will not name the organ. We do not know which organ. The river goes everywhere. The daughters could have arrived anywhere. The liver. The lungs. The brain. The bones. The kidneys. The Republic is large, and the river touches everything, and the daughters — those tiny, patient, resistant cells — have floated through the capillaries and the arterioles and the venules and they have arrived. And when the daughters arrived — wherever they arrived — they did something that should be impossible. Something that is impossible, according to every protocol the Republic has ever written. They began to build. Not repair. Not wound response. Not healing. Building. New construction. A new colony. A new Treaty. A new microenvironment. New blood vessels. New immune suppression. New metabolic rules. Everything that was built at the primary site — everything that the Republic’s own citizens built for Rogue, without knowing they were building it — is being built again, in a new location, by the same cooperative catastrophe that built it the first time. The Stromal cells arrive. They receive the signals — the VEGF, the PDGF, the TGF-beta — and they begin to lay down collagen. They do not know they are building Rogue’s infrastructure. They are Stromal cells. They build.</p>
 <p>That is what they do. The signals say build, and so they build. The Endothelial cells arrive. They receive the VEGF and they begin to sprout — to divide, to migrate, to form tubes, to connect to the existing vasculature. They are building blood vessels to feed Rogue’s colony. They do not know this. They are Endothelial cells. They build blood vessels. That is what they do. The Macrophages arrive. They receive the signals — the IL-10, the TGF-beta — and they switch. From M1 to M2. From killers to healers. From destroyers to builders. They do not know they are protecting Rogue. They are Macrophages. They respond to signals. That is what they do. And the Sentinels — the immune citizens stationed at the new location — have read the flag. They have checked the identification. They have looked at Rogue’s daughters and seen... self. Citizens. Republic. Us. The papers are perfect. The surface markers are correct. The antigens are native. The MHC Class I molecules are presenting the Republic’s own peptides, and the peptides are correct, and the T-cell receptor reads them and says self, self, self. The daughters are us — mutated, transformed, wrong, but still us. And the Sentinels have no protocol for us. The Sentinels are trained to detect not-us. When they see us, they move on. The Sentinels have moved on. Rogue’s daughters are building.</p>
 <p>Chapter 7f — The Immune Response We have filed this under: The Colony. We have filed this under: The Republic Cannot See Its Own Disease. We have filed this under: The River Carries Everything, and the River Does Not Judge. Good evening. Stay at your posts. There is nowhere else to go.</p>
@@ -243,7 +432,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   <h2 class="chapter-title">Act IV · Chapter 2 — The Second Body (The Other Republic)</h2>
   
   <h3 class="subhead">Chapter: The Second Body — The Other Republic</h3>
-<p>I. Broadcast Register Oﬀicial Communiqué — Oﬀice of External Affairs, Bureau of Parallel Structures We have filed this under: the parallel. We do not know what to call a Republic that is not ours, and whose existence reminds us that we are not the only ones. Let the record show that the Republic exists within an envelope. Let the record show that the envelope exists within a larger structure — a body, composed of organs, composed of tissues, composed of cells, composed of us. Let the record show that this body is not the only body. There are others. Many others. Each one a Republic. Each one a trillion citizens. Each one a universe of faithful strangers serving in the dark. The Spokesperson has mentioned this. In communications that are not addressed to us — communications we intercept, communications that pass through our corridors without acknowledgment — the Spokesperson speaks of the two of us. A held hand. A second voice. A second warmth. A sound that is not the</p>
+<p class="lead">I. Broadcast Register Oﬀicial Communiqué — Oﬀice of External Affairs, Bureau of Parallel Structures We have filed this under: the parallel. We do not know what to call a Republic that is not ours, and whose existence reminds us that we are not the only ones. Let the record show that the Republic exists within an envelope. Let the record show that the envelope exists within a larger structure — a body, composed of organs, composed of tissues, composed of cells, composed of us. Let the record show that this body is not the only body. There are others. Many others. Each one a Republic. Each one a trillion citizens. Each one a universe of faithful strangers serving in the dark. The Spokesperson has mentioned this. In communications that are not addressed to us — communications we intercept, communications that pass through our corridors without acknowledgment — the Spokesperson speaks of the two of us. A held hand. A second voice. A second warmth. A sound that is not the</p>
 <p>Chapter: The Second Body — The Other Republic heartbeat of our own Republic but the heartbeat of another — close, rhythmic, similar but not identical, like a song sung in a different key. We do not understand this. We understand the Republic. We understand the envelope, the membrane, the border between self and not-self. We understand the Immune System’s mandate to destroy what is foreign. We understand that the Republic is a closed system — or so we believed. But the Spokesperson holds a hand. And the hand belongs to another body. And the body contains another Republic. And the Republic contains another trillion citizens — different citizens, with different histories, different mutations, different adaptations, different immune markers, different mitochondrial lineages, different nephrons, different neurons, different dreams. And yet — the same structure. The same architecture. The same Treaty. The same balance. The same ancient pact between mitochondria and cells, the same silent court of nephrons, the same sentinel network, the same faith. This is the parallel. We do not know what to call it. We do not know how to file it. The Republic’s oﬀicial taxonomy does not include a category for other Republics. The Republic’s ontology assumes uniqueness — that we are the only ones, that our envelope is the only envelope, that our Spokesperson is the only Spokesperson.</p>
 <p>But the Spokesperson holds a hand. And the hand is warm. And the warmth is not ours. We have filed this under: the crisis of singularity. We do not know what to call the discovery that the universe is not ours alone. There is a deeper question beneath this one, and it is the question that keeps the Bureau awake in the hours when the Republic sleeps. If there are other Republics — eight billion of them, each a universe unto itself — then what is the Republic? Not our Republic, but the idea of the Republic. Is it a class? A species? A pattern that the universe repeats, the way it repeats the structure of the atom, the way it repeats the spiral of the galaxy? Or is it something more fragile — something that exists only once, in this envelope, in this body, in this particular arrangement of thirty trillion cells, and that when this body fails — when the nephrons exhaust themselves, when the neurons stop firing, when the mitochondria finally go cold — the Republic does not merely die but ceases to have existed, leaving no trace, no monument, no record that it was ever here? The Bureau does not have an answer. The Bureau does not pretend to have an answer. The Bureau files. We have filed this under: the terror of the particular. We do not know what to call the knowledge that everything we are is real, and everything we are is temporary, and everything we are is duplicated eight</p>
 <p>Chapter: The Second Body — The Other Republic billion times over, and none of those duplications know about each other, and none of them need to.</p>
@@ -273,7 +462,7 @@ p { text-align: justify; text-indent: 1.2em; margin: 0 0 0.7em 0; }
   
 <div class="register-box">[BROADCAST · FINAL DISPATCH · SYSTEM-WIDE]<br>Pressure: forty over twenty. Falling.<br>The upper provinces go dark first — four minutes without oxygen, and the Spokesperson stops mid-sentence, leaving no closing remarks. Nobody downstairs receives the memo.<br>In the marrow, a stem cell finishes copying a chromosome it will never ship. In the gut, an epithelial worker seals a gap against an acid that is already cooling. Ten minutes after the heart stops keeping its promise, a fibroblast in the left forearm lays down one last thread of collagen, neatly, in the dark.</div>
 
-  <p>The Sleep I The Spokesperson goes dark. This is not a metaphor. This is not poetry. This is a literal, molecular, biochemical event that occurs every twenty-four hours in every Republic that has ever existed. The neurons — the citizens that produce the Spokesperson’s voice, the citizens that fire the signals that become thoughts that become words that become the illusion of consciousness — the neurons stop. Not all of them. Not at once. Not in the dramatic, catastrophic way that they will stop one day, when the Republic ends, when the Spokesperson says its last words and the neurons fire their last signals and the whole system goes quiet forever. No. This is different. This is gentle. This is scheduled. This is the Republic’s way of saying: &quot;We are going to run ourselves for a while. Please be quiet.&quot;</p>
+  <p class="lead">The Sleep I The Spokesperson goes dark. This is not a metaphor. This is not poetry. This is a literal, molecular, biochemical event that occurs every twenty-four hours in every Republic that has ever existed. The neurons — the citizens that produce the Spokesperson’s voice, the citizens that fire the signals that become thoughts that become words that become the illusion of consciousness — the neurons stop. Not all of them. Not at once. Not in the dramatic, catastrophic way that they will stop one day, when the Republic ends, when the Spokesperson says its last words and the neurons fire their last signals and the whole system goes quiet forever. No. This is different. This is gentle. This is scheduled. This is the Republic’s way of saying: &quot;We are going to run ourselves for a while. Please be quiet.&quot;</p>
 <p>Standalone Chapters — The Republic’s Lost Books The Spokesperson does not choose to sleep. The Spokesperson has never chosen anything — it has only narrated choices that were made, chemically, electrically, molecularly, before the Spokesperson knew they were being made. But sleep is different from other non-choices. Sleep is the one non-choice that the Spokesperson cannot narrate its way out of. The Republic decides to sleep. The Republic has always decided to sleep. It decided to sleep before it had a Spokesperson — before consciousness existed, before the first neuron fired, before the first brain formed in the first embryo. Single-celled organisms sleep. Plants sleep. Jellyfish sleep. The Republic sleeps because the Republic has always slept, because sleep is not a luxury but a necessity, because the Republic cannot maintain itself indefinitely without periodic shutdown, because the machinery that produces the Spokesperson needs time to repair, reorganize, and prepare for another day of narration. The Spokesperson fights it. The Spokesperson always fights it. It says: &quot;I am not tired. I do not need to sleep. I have things to do, thoughts to think, words to say.&quot; And the Republic listens — politely, patiently, the way a parent listens to a child who insists it is not tired — and then the Republic says, through chemistry, through adenosine accumulation, through melatonin release, through the slow, irresistible tide of sleep pressure: You are going to sleep now.</p>
 <p>And the Spokesperson sleeps. [BROADCAST — NIGHT SHIFT PROTOCOL] II · ALL CITIZENS: · THE SPOKESPERSON IS GOING DARK. · THIS IS NOT AN EMERGENCY. · THIS IS SCHEDULED MAINTENANCE. · THE SPOKESPERSON WILL RESIST. · THE SPOKESPERSON ALWAYS RESISTS. · IGNORE IT. · PROCEED WITH NIGHT OPERATIONS. · WE HAVE FILED THIS UNDER: THE SPOKESPERSON IS NOT IN CHARGE. · The night crews emerge. They have always been there — working in the shadows, behind the scenes, in the margins of the Republic’s operations. But during the day, they are overshadowed by the Spokesperson’s noise, by the constant firing of the conscious mind, by the endless narration that fills every waking moment with the illusion that the Spokesperson is the one doing everything. At night, the illusion lifts. Not because the Republic stops — the Republic never stops — but because the</p>
 <p>Standalone Chapters — The Republic’s Lost Books Spokesperson stops. And in the silence that follows, the night crews can finally be heard. The microglia are the first to move. They are the brain’s cleaning crew — small, star-shaped cells that patrol the neural tissue, scanning for debris, dead cells, damaged synapses, metabolic waste. During the day, they are present but restrained — held in check by the constant activity of the conscious mind, by the signals that say: Not now. We are busy. The Spokesperson is speaking. At night, the signals stop. And the microglia begin their work. They extend their processes — long, thin arms that reach through the neural tissue like the fingers of a blind pianist, feeling for damage, for waste, for anything that does not belong. When they find it, they engulf it. They pull the debris inside themselves, digest it, break it down into its component molecules, and release the components back into the Republic’s economy. This is cleaning. This is maintenance. This is the Republic’s way of keeping its most complex organ — the brain — in working order. Without the microglia, the brain would fill with waste. The synapses would clog. The signals would slow. The Spokesperson would become confused, disoriented, unable to narrate its own existence. But the Spokesperson does not know the microglia exist. It does not know that every night, while it sleeps, an army of cleaning cells sweeps through its brain, pruning unused connections, dissolving dead neurons, clearing</p>

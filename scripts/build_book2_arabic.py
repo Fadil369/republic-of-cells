@@ -147,87 +147,267 @@ def main():
 {fonts_css}
 :root {{
   --bg-page: #f6f1e7;
-  --blood-red: #8b1a1a;
+  --blood-red: #7f1717;
   --gold: #c4a35a;
-  --gold-muted: #8a7a52;
+  --gold-light: #e8d5a0;
+  --gold-muted: #7d6738;
   --ink: #1a1410;
-  --ink-muted: #5c5448;
+  --ink-muted: #52483c;
   --cream: #efe7d5;
 }}
-@page {{ size: A5; margin: 2cm 2.1cm; }}
-@page cover {{ margin: 0; }}
-* {{ box-sizing: border-box; }}
-body {{
+@page {{
+  size: 148mm 210mm;
+  margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+  background: #f6f1e7;
+  @top-left {{ content: none; }}
+  @top-center {{ content: none; }}
+  @top-right {{ content: none; }}
+  @bottom-left {{ content: none; }}
+  @bottom-right {{ content: none; }}
+  @bottom-center {{
+    content: counter(page);
+    font-family: 'Amiri', serif;
+    font-size: 9pt;
+    color: #7d6738;
+  }}
+}}
+@page cover {{
+  size: 148mm 210mm;
+  margin: 0;
+  background: #0b0708;
+  @top-left {{ content: none; }}
+  @top-center {{ content: none; }}
+  @top-right {{ content: none; }}
+  @bottom-left {{ content: none; }}
+  @bottom-center {{ content: none; }}
+  @bottom-right {{ content: none; }}
+}}
+@page frontmatter {{
+  size: 148mm 210mm;
+  margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+  background: #f6f1e7;
+  @top-left {{ content: none; }}
+  @top-center {{ content: none; }}
+  @top-right {{ content: none; }}
+  @bottom-left {{ content: none; }}
+  @bottom-center {{ content: none; }}
+  @bottom-right {{ content: none; }}
+}}
+* {{
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}}
+html, body {{
+  margin: 0;
+  padding: 0;
   font-family: 'Amiri', 'Noto Naskh Arabic', serif;
   background: var(--bg-page);
   color: var(--ink);
   font-size: 13.5px;
-  line-height: 2;
-  margin: 0;
+  line-height: 2.02;
   direction: rtl;
+  -webkit-font-smoothing: antialiased;
 }}
+
+/* Full-bleed nocturnal collector's cover */
 .cover {{
   page: cover;
-  height: 210mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2.5cm 2cm;
-  background: radial-gradient(ellipse at 30% 20%, rgba(139,26,26,0.08) 0%, transparent 55%),
-              radial-gradient(ellipse at 70% 80%, rgba(196,163,90,0.14) 0%, transparent 55%),
-              var(--bg-page);
+  position: relative;
+  width: 148mm;
+  height: 209.6mm;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: #0b0708;
   page-break-after: always;
+  break-after: page;
 }}
-.cover .ornament {{ color: var(--gold); letter-spacing: 8px; font-size: 16pt; margin-bottom: 14px; }}
-.cover .vol {{ color: var(--gold-muted); font-size: 13pt; margin-bottom: 8px; }}
-.cover h1 {{ font-size: 32pt; color: var(--blood-red); margin: 0 0 8px 0; font-weight: normal; }}
-.cover .subtitle {{ font-size: 20pt; color: var(--ink); margin-bottom: 10px; }}
-.cover .en-sub {{ font-size: 12pt; color: var(--gold-muted); letter-spacing: 1px; margin-bottom: 24px; direction: ltr; }}
-.cover .epigraph {{ font-size: 13pt; color: var(--ink-muted); margin: 14px 0 32px 0; }}
-.cover .author {{ font-size: 15pt; color: var(--ink); }}
-.cover .edition {{ font-size: 10pt; color: var(--gold-muted); margin-top: 10px; }}
+.cover-art {{
+  position: absolute;
+  top: -0.5mm;
+  left: -0.5mm;
+  width: 149mm;
+  height: 211mm;
+  object-fit: fill;
+  display: block;
+  z-index: 1;
+}}
+.cover-arch {{
+  position: absolute;
+  top: 25.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 66mm;
+  z-index: 2;
+  text-align: center;
+  padding: 3mm 2mm;
+}}
+.cover-arch .vol {{
+  font-family: 'Scheherazade', 'Amiri', serif;
+  color: #e2c886;
+  font-size: 11pt;
+  letter-spacing: 0.08em;
+  margin-bottom: 3px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}}
+.cover-arch h1 {{
+  font-family: 'Scheherazade', 'Amiri', serif;
+  font-size: 24pt;
+  color: #f6f1e7;
+  margin: 0 0 2px 0;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}}
+.cover-arch .subtitle {{
+  font-family: 'Scheherazade', 'Amiri', serif;
+  font-size: 19pt;
+  color: #e8d5a0;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 6px 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}}
+.cover-arch .cover-rule {{
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8d5a0, transparent);
+  margin: 6px auto 7px auto;
+}}
+.cover-arch .author {{
+  font-family: 'Scheherazade', 'Amiri', serif;
+  font-size: 13pt;
+  color: #f6f1e7;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}}
+
+/* Copyright & TOC */
 .copyright-page {{
+  page: frontmatter;
   page-break-after: always;
-  padding-top: 4cm;
+  break-after: page;
+  padding-top: 3.6cm;
   text-align: center;
   color: var(--ink-muted);
   font-size: 11.5px;
-  line-height: 2.2;
+  line-height: 2.25;
 }}
-.toc-page {{ page-break-after: always; padding: 1cm 0; }}
-.toc-page h2 {{ color: var(--blood-red); text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }}
-.toc-page ol {{ line-height: 2.2; font-size: 13px; }}
-.toc-page a {{ color: var(--ink); text-decoration: none; }}
-.chapter {{ page-break-before: always; }}
-.chapter-ornament {{ text-align: center; color: var(--gold); letter-spacing: 6px; margin-bottom: 6px; }}
-.chapter-title {{ color: var(--blood-red); text-align: center; font-size: 18pt; font-weight: normal; margin: 0 0 18px 0; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }}
-.subtitle-note {{ font-size: 11.5px; color: var(--ink-muted); text-align: center; margin-bottom: 16px; }}
-p {{ text-align: justify; margin: 0 0 0.8em 0; }}
+.copyright-page p {{
+  text-align: center;
+  margin: 0 0 0.6em 0;
+}}
+.copyright-mark {{
+  color: var(--gold);
+  font-size: 13pt;
+  letter-spacing: 6px;
+  margin-bottom: 18px;
+}}
+.toc-page {{
+  page: frontmatter;
+  page-break-after: always;
+  break-after: page;
+  padding: 0.3cm 0 0 0;
+}}
+.toc-ornament {{
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 11pt;
+  margin-bottom: 6px;
+}}
+.toc-page h2 {{
+  font-family: 'Scheherazade', 'Amiri', serif;
+  color: var(--blood-red);
+  text-align: center;
+  font-size: 18pt;
+  font-weight: 700;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 8px;
+  margin: 0 0 18px 0;
+}}
+.toc-page ol {{
+  line-height: 2.15;
+  font-size: 13px;
+  padding-right: 1.4em;
+}}
+.toc-page li {{
+  padding: 3px 0;
+  border-bottom: 1px dotted rgba(138, 122, 82, 0.25);
+}}
+.toc-page a {{
+  color: var(--ink);
+  text-decoration: none;
+}}
+
+/* Chapters & Interior Typography */
+.chapter {{
+  page-break-before: always;
+  break-before: page;
+}}
+.chapter-ornament {{
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 11pt;
+  margin-bottom: 6px;
+  break-after: avoid;
+  page-break-after: avoid;
+}}
+.chapter-title {{
+  font-family: 'Scheherazade', 'Amiri', serif;
+  color: var(--blood-red);
+  text-align: center;
+  font-size: 17.5pt;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  border-bottom: 1px solid rgba(196, 163, 90, 0.7);
+  padding-bottom: 8px;
+  break-after: avoid;
+  page-break-after: avoid;
+}}
+.subtitle-note {{
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 16px;
+}}
+p {{
+  text-align: justify;
+  text-justify: inter-word;
+  margin: 0 0 0.8em 0;
+  orphans: 3;
+  widows: 3;
+}}
 .register-box {{
   background: var(--cream);
-  border-right: 3px solid var(--blood-red);
+  border: 1px solid rgba(196, 163, 90, 0.55);
+  border-right: 3.5px solid var(--blood-red);
+  box-shadow: inset 0 0 0 2px var(--bg-page);
   padding: 10px 14px;
   margin: 14px 0;
   font-size: 12px;
   line-height: 1.85;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }}
 </style>
 </head>
 <body>
 <section class="cover">
-  <div class="ornament">✦ ✦ ✦</div>
-  <div class="vol">المجلد الثاني</div>
-  <h1>جمهورية الخلايا</h1>
-  <div class="subtitle">حالة حرب</div>
-  <div class="en-sub">The Republic of Cells — Book II: State of War</div>
-  <div class="epigraph">«لا أحد يعرف الحكاية كاملة.»</div>
-  <div class="author">د. محمد الفاضل</div>
-  <div class="edition">الطبعة المنقّحة الجاهزة للنشر · ٢٠٢٦</div>
+  <img class="cover-art" src="covers/book2-arabic-cover.jpg" alt="" />
+  <div class="cover-arch">
+    <div class="vol">المجلد الثاني</div>
+    <h1>جمهورية الخلايا</h1>
+    <div class="subtitle">حالة حرب</div>
+    <div class="cover-rule"></div>
+    <div class="author">د. محمد الفاضل</div>
+  </div>
 </section>
 
 <section class="copyright-page">
+  <div class="copyright-mark">✦ ✦ ✦</div>
   <p><strong>جمهورية الخلايا — الجزء الثاني: حالة حرب</strong></p>
   <p>تأليف: الدكتور محمد الفاضل</p>
   <p>هذا عمل أدبي روائي، والأسماء والشخصيات من وحي خيال المؤلف.</p>
@@ -237,6 +417,7 @@ p {{ text-align: justify; margin: 0 0 0.8em 0; }}
 </section>
 
 <section class="toc-page">
+  <div class="toc-ornament">✦ ✦ ✦</div>
   <h2>المحتويات</h2>
   <ol>
     {toc_li}

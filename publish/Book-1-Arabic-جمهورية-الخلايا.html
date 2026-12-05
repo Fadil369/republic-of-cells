@@ -17,101 +17,175 @@
  --bg-deep: #0a0a0c;
  --bg-page: #f6f1e7;
  --bg-page-dark: #1a1a1f;
- --blood-red: #8b1a1a;
- --blood-light: #c43e3e;
+ --blood-red: #7f1717;
+ --blood-light: #b83232;
  --gold: #c4a35a;
  --gold-light: #e8d5a0;
- --gold-muted: #8a7a52;
+ --gold-muted: #7d6738;
  --ink: #1a1410;
  --ink-light: #3a3428;
- --ink-muted: #6a6458;
- --cream: #f0e8d4;
- --cream-dark: #e0d4b8;
+ --ink-muted: #52483c;
+ --cream: #efe7d5;
+ --cream-dark: #dfd2b5;
  --white-warm: #faf8f2;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-@page { size: A5; margin: 2cm 2.2cm; }
-@page cover { margin: 0; }
-body { font-family:'Amiri','Noto Naskh Arabic',serif; background:var(--bg-page); color:var(--ink); font-size:14.5px; line-height:2; -webkit-font-smoothing:antialiased; }
+* {
+ margin:0; padding:0; box-sizing:border-box;
+ -webkit-print-color-adjust: exact;
+ print-color-adjust: exact;
+}
+@page {
+ size: 148mm 210mm;
+ margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+ background: #f6f1e7;
+ @top-left { content: none; }
+ @top-center { content: none; }
+ @top-right { content: none; }
+ @bottom-left { content: none; }
+ @bottom-right { content: none; }
+ @bottom-center {
+   content: counter(page);
+   font-family: 'Amiri', serif;
+   font-size: 9pt;
+   color: #7d6738;
+ }
+}
+@page cover {
+ size: 148mm 210mm;
+ margin: 0;
+ background: #f3ead6;
+ @top-left { content: none; }
+ @top-center { content: none; }
+ @top-right { content: none; }
+ @bottom-left { content: none; }
+ @bottom-center { content: none; }
+ @bottom-right { content: none; }
+}
+@page frontmatter {
+ size: 148mm 210mm;
+ margin: 1.85cm 1.95cm 2.1cm 1.95cm;
+ background: #f6f1e7;
+ @top-left { content: none; }
+ @top-center { content: none; }
+ @top-right { content: none; }
+ @bottom-left { content: none; }
+ @bottom-center { content: none; }
+ @bottom-right { content: none; }
+}
+html, body {
+ font-family:'Amiri','Noto Naskh Arabic',serif;
+ background:var(--bg-page);
+ color:var(--ink);
+ font-size:13.8px;
+ line-height:2.02;
+ -webkit-font-smoothing:antialiased;
+}
 
-.cover { page: cover; width:100%; height:210mm; background:
-  radial-gradient(ellipse at 30% 20%, rgba(139,26,26,0.07) 0%, transparent 50%),
-  radial-gradient(ellipse at 70% 80%, rgba(196,163,90,0.12) 0%, transparent 50%),
-  var(--bg-page);
- display:table; table-layout:fixed; text-align:center; padding:3rem 2rem; position:relative; }
-.cover-ornament { font-size:1.3rem; color:var(--gold); letter-spacing:0.8em; margin-bottom:2.5rem; }
-.cover-title { font-family:'Scheherazade',serif; font-size:2.5rem; font-weight:700; color:var(--blood-red); line-height:1.45; margin-bottom:0.7rem; text-shadow:0 2px 16px rgba(139,26,26,0.12); max-width:85%; overflow-wrap:break-word; word-break:normal; text-align:center; }
-.cover-subtitle { font-family:'Amiri',serif; font-style:italic; font-size:1.1rem; color:var(--gold-muted); margin-bottom:2.5rem; max-width:85%; }
-.cover-line { width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:1.6rem auto; }
-.cover-author { font-family:'Scheherazade',serif; font-size:1rem; color:var(--ink); letter-spacing:0.15em; }
-.cover-author-en { font-family:'Amiri',serif; font-size:0.85rem; color:var(--ink-muted); margin-top:0.3rem; }
-.cover-quote { font-family:'Amiri',serif; font-size:0.95rem; color:var(--ink-muted); margin-top:1.8rem; max-width:380px; letter-spacing:0.02em; }
-.cover-edition { margin-top:2.5rem; font-size:0.75rem; color:var(--gold-muted); letter-spacing:0.3em; }
+/* Full-bleed collector's cover */
+.cover {
+ page: cover;
+ position: relative;
+ width: 148mm;
+ height: 209.6mm;
+ overflow: hidden;
+ margin: 0;
+ padding: 0;
+ background: #f3ead6;
+ page-break-after: always;
+ break-after: page;
+}
+.cover-art {
+ position: absolute;
+ top: -0.5mm;
+ left: -0.5mm;
+ width: 149mm;
+ height: 211mm;
+ object-fit: fill;
+ display: block;
+ z-index: 1;
+}
+.cover-medallion {
+ position: absolute;
+ top: 49.7%;
+ left: 50.4%;
+ transform: translate(-50%, -50%);
+ width: 48mm;
+ z-index: 2;
+ text-align: center;
+ padding: 2.5mm 2mm;
+ background: radial-gradient(circle, rgba(246,241,231,0.75) 0%, rgba(246,241,231,0.3) 65%, rgba(246,241,231,0) 88%);
+}
+.cover-ornament { font-size:9.5pt; color:var(--gold-muted); letter-spacing:4px; margin-bottom:4px; }
+.cover-title { font-family:'Scheherazade',serif; font-size:21pt; font-weight:700; color:var(--blood-red); line-height:1.25; margin:0 0 4px 0; text-align:center; }
+.cover-line { width:36px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:5px auto 6px auto; }
+.cover-quote { font-family:'Amiri',serif; font-size:9.2pt; color:var(--ink-muted); line-height:1.5; margin:0 0 6px 0; text-align:center; }
+.cover-author { font-family:'Scheherazade',serif; font-size:12.5pt; font-weight:700; color:var(--ink); line-height:1.3; text-align:center; }
 
-.epigraph-page { background:var(--bg-page); height:170mm; display:table; table-layout:fixed; width:100%; padding:3rem; page-break-before:always; position:relative; text-align:center; }
-.epigraph-page::before { content:''; position:absolute; top:1.5rem; right:1.5rem; bottom:1.5rem; left:1.5rem; border:1px solid var(--gold-muted); opacity:0.3; }
-.epigraph-mark { font-size:1.8rem; color:var(--gold); margin-bottom:1.5rem; }
-.epigraph-text { font-family:'Amiri',serif; font-size:1.25rem; color:var(--ink-light); text-align:center; line-height:2.2; max-width:420px; letter-spacing:0.015em; }
+.epigraph-page { page: frontmatter; background:var(--bg-page); height:164mm; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%; padding:1.5rem; page-break-before:always; break-before:page; position:relative; text-align:center; }
+.epigraph-page::before { content:''; position:absolute; top:0.5rem; right:0.5rem; bottom:0.5rem; left:0.5rem; border:1px solid var(--gold-muted); opacity:0.32; }
+.epigraph-mark { font-size:1.8rem; color:var(--gold); margin-bottom:1.2rem; }
+.epigraph-text { font-family:'Amiri',serif; font-size:1.15rem; color:var(--ink-light); text-align:center; line-height:2.2; max-width:360px; margin:0 auto; }
 
-.toc-page { background:var(--bg-page); min-height:100vh; padding:2.6cm 2.2cm; page-break-before:always; }
-.toc-title { font-family:'Scheherazade',serif; font-size:1.6rem; font-weight:700; color:var(--ink); text-align:center; margin-bottom:2.2rem; }
-.toc-movement { font-family:'Scheherazade',serif; font-size:0.92rem; font-weight:600; color:var(--blood-red); margin-top:1.5rem; margin-bottom:0.4rem; padding-bottom:0.25rem; border-bottom:1px solid rgba(139,26,26,0.2); }
-.toc-item { font-family:'Amiri',serif; font-size:0.85rem; color:var(--ink-light); padding:0.28rem 1.2rem; display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px dotted rgba(0,0,0,0.08); }
+.toc-page { page: frontmatter; background:var(--bg-page); padding:0.2cm 0 0 0; page-break-before:always; break-before:page; }
+.toc-title { font-family:'Scheherazade',serif; font-size:1.65rem; font-weight:700; color:var(--blood-red); text-align:center; margin-bottom:1.4rem; padding-bottom:0.5rem; border-bottom:1px solid var(--gold); }
+.toc-movement { font-family:'Scheherazade',serif; font-size:0.95rem; font-weight:700; color:var(--blood-red); margin-top:1.1rem; margin-bottom:0.35rem; padding-bottom:0.2rem; border-bottom:1px solid rgba(127,23,23,0.22); break-after:avoid; page-break-after:avoid; }
+.toc-item { font-family:'Amiri',serif; font-size:0.84rem; color:var(--ink-light); padding:0.22rem 0.6rem; display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px dotted rgba(125,103,56,0.25); }
 .toc-item-title { flex:1; }
 .toc-item-page { font-family:'Scheherazade',serif; font-size:0.78rem; color:var(--ink-muted); min-width:2em; text-align:center; }
-.toc-interlude { font-family:'Amiri',serif; font-size:0.82rem; color:var(--gold-muted); padding:0.28rem 1.2rem; letter-spacing:0.04em; }
+.toc-interlude { font-family:'Amiri',serif; font-size:0.82rem; color:var(--gold-muted); padding:0.22rem 0.6rem; }
 
-.chapter-page { background:var(--bg-page); min-height:100vh; padding:2.6cm 2.2cm; position:relative; page-break-before:always; }
-.chapter-header { text-align:center; margin-bottom:2.2rem; padding-bottom:1.5rem; border-bottom:1px solid var(--cream-dark); }
-.chapter-movement { font-family:'Scheherazade',serif; font-size:0.72rem; color:var(--gold-muted); letter-spacing:0.35em; margin-bottom:0.8rem; }
-.chapter-title { font-family:'Scheherazade',serif; font-size:1.7rem; font-weight:700; color:var(--ink); line-height:1.4; margin-bottom:0.3rem; }
-.chapter-ornament { font-size:1rem; color:var(--gold); letter-spacing:0.5em; margin-top:0.8rem; }
-.running-header { font-family:'Scheherazade',serif; font-size:0.62rem; color:var(--gold-muted); letter-spacing:0.3em; text-align:center; margin-bottom:1.6rem; opacity:0.6; }
+.chapter-page { background:var(--bg-page); padding:0.15cm 0 0 0; position:relative; page-break-before:always; break-before:page; }
+.chapter-header { text-align:center; margin-bottom:1.6rem; padding-bottom:1.0rem; border-bottom:1px solid var(--cream-dark); break-after:avoid; page-break-after:avoid; }
+.chapter-movement { font-family:'Scheherazade',serif; font-size:0.78rem; color:var(--gold-muted); margin-bottom:0.45rem; }
+.chapter-title { font-family:'Scheherazade',serif; font-size:1.65rem; font-weight:700; color:var(--blood-red); line-height:1.4; margin-bottom:0.25rem; break-after:avoid; page-break-after:avoid; }
+.chapter-ornament { font-size:0.95rem; color:var(--gold); letter-spacing:0.45em; margin-top:0.5rem; }
+.running-header { font-family:'Scheherazade',serif; font-size:0.72rem; color:var(--gold-muted); text-align:center; margin-bottom:1.1rem; opacity:0.65; }
 
-.body-text { font-family:'Amiri',serif; font-size:14.5px; line-height:2.05; color:var(--ink); text-align:justify; text-justify:inter-word; margin-bottom:1.15rem; text-indent:2em; }
+.body-text, p { orphans:3; widows:3; }
+.body-text { font-family:'Amiri',serif; font-size:13.8px; line-height:2.02; color:var(--ink); text-align:justify; text-justify:inter-word; margin-bottom:0.95rem; text-indent:1.6em; }
 p.body-text.first { text-indent:0; }
-p.body-text.first::first-letter { font-size:1.7em; font-weight:700; color:var(--blood-red); font-family:'Scheherazade',serif; }
+p.body-text.first::first-letter { font-size:1.65em; font-weight:700; color:var(--blood-red); font-family:'Scheherazade',serif; }
 .body-text i { font-style:italic; }
 
-.section-divider { text-align:center; margin:2.2rem 0; font-size:1.15rem; color:var(--gold); letter-spacing:0.7em; }
+.section-divider { text-align:center; margin:1.8rem 0; font-size:1.05rem; color:var(--gold); letter-spacing:0.6em; }
 .character-name { font-family:'Scheherazade',serif; font-weight:600; color:var(--blood-red); }
 
-.bulletin { background:rgba(196,163,90,0.06); border-right:3px solid var(--gold); padding:1.2rem 1.6rem; margin:1.6rem 0; font-family:'Amiri',serif; font-size:0.88rem; line-height:2.15; color:var(--ink-light); }
-.bulletin-item { margin-bottom:0.4rem; padding-right:1em; position:relative; }
-.bulletin-item::before { content:'✦'; position:absolute; right:-1.4em; color:var(--gold); font-size:0.6em; top:0.55em; }
+.bulletin { background:var(--cream); border:1px solid rgba(196,163,90,0.5); border-right:3.5px solid var(--blood-red); box-shadow:inset 0 0 0 2px var(--bg-page); padding:0.95rem 1.3rem; margin:1.3rem 0; font-family:'Amiri',serif; font-size:0.88rem; line-height:2.05; color:var(--ink-light); break-inside:avoid; page-break-inside:avoid; }
+.bulletin-item { margin-bottom:0.35rem; padding-right:1em; position:relative; }
+.bulletin-item::before { content:'✦'; position:absolute; right:-1.2em; color:var(--gold); font-size:0.6em; top:0.55em; }
 
-.interlude-page { background:var(--bg-page); height:170mm; display:table; table-layout:fixed; width:100%; padding:3rem; page-break-before:always; text-align:center; border-top:1px solid var(--cream-dark); border-bottom:1px solid var(--cream-dark); }
-.interlude-label { font-family:'Scheherazade',serif; font-size:0.72rem; color:var(--gold-muted); letter-spacing:0.45em; margin-bottom:1.6rem; }
-.interlude-text { font-family:'Amiri',serif; font-size:1.05rem; color:var(--ink-light); text-align:center; line-height:2.15; max-width:440px; letter-spacing:0.015em; }
-.interlude-ornament { font-size:0.9rem; color:var(--gold); margin-top:1.6rem; letter-spacing:0.9em; }
+.interlude-page { background:var(--bg-page); height:164mm; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%; padding:1.5rem; page-break-before:always; break-before:page; text-align:center; border-top:1px solid var(--cream-dark); border-bottom:1px solid var(--cream-dark); }
+.interlude-label { font-family:'Scheherazade',serif; font-size:0.85rem; color:var(--gold-muted); margin-bottom:1.2rem; }
+.interlude-text { font-family:'Amiri',serif; font-size:0.98rem; color:var(--ink-light); text-align:center; line-height:2.05; max-width:380px; margin:0 auto; }
+.interlude-ornament { font-size:0.9rem; color:var(--gold); margin-top:1.2rem; letter-spacing:0.7em; }
 
-.silence-page { background:radial-gradient(ellipse at 50% 50%, rgba(139,26,26,0.05) 0%, transparent 70%), var(--bg-page); height:170mm; display:table; table-layout:fixed; width:100%; padding:3rem; page-break-before:always; text-align:center; }
-.silence-number { font-family:'Scheherazade',serif; font-size:4rem; font-weight:700; color:var(--blood-red); opacity:0.15; margin-bottom:1.6rem; }
-.silence-title { font-family:'Scheherazade',serif; font-size:1.7rem; color:var(--ink); margin-bottom:1.6rem; }
-.silence-text { font-family:'Amiri',serif; font-size:0.98rem; color:var(--ink-light); text-align:center; line-height:2.3; max-width:440px; opacity:0.9; }
+.silence-page { background:radial-gradient(ellipse at 50% 50%, rgba(127,23,23,0.05) 0%, transparent 70%), var(--bg-page); height:164mm; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%; padding:1.5rem; page-break-before:always; break-before:page; text-align:center; }
+.silence-number { font-family:'Scheherazade',serif; font-size:3.2rem; font-weight:700; color:var(--blood-red); opacity:0.18; margin-bottom:0.8rem; }
+.silence-title { font-family:'Scheherazade',serif; font-size:1.55rem; color:var(--ink); margin-bottom:1.1rem; }
+.silence-text { font-family:'Amiri',serif; font-size:0.92rem; color:var(--ink-light); text-align:center; line-height:2.05; max-width:390px; margin:0 auto; opacity:0.92; }
 
-.finale-page { background:var(--bg-page); height:170mm; display:table; table-layout:fixed; width:100%; padding:3rem; page-break-before:always; text-align:center; }
-.finale-label { font-family:'Scheherazade',serif; font-size:0.8rem; color:var(--gold-muted); letter-spacing:0.4em; margin-bottom:1.6rem; }
-.finale-text { font-family:'Amiri',serif; font-size:1.15rem; color:var(--ink); text-align:center; line-height:2.2; max-width:460px; letter-spacing:0.015em; }
+.finale-page { background:var(--bg-page); height:164mm; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%; padding:1.5rem; page-break-before:always; break-before:page; text-align:center; }
+.finale-label { font-family:'Scheherazade',serif; font-size:0.85rem; color:var(--gold-muted); margin-bottom:1.2rem; }
+.finale-text { font-family:'Amiri',serif; font-size:1.08rem; color:var(--ink); text-align:center; line-height:2.15; max-width:400px; margin:0 auto; }
 
-.colophon { background:var(--bg-page); height:170mm; display:table; table-layout:fixed; width:100%; padding:3rem; page-break-before:always; text-align:center; }
-.v-center { display:table-cell; vertical-align:middle; }
-.colophon-text { font-family:'Amiri',serif; font-size:0.8rem; color:var(--ink-muted); text-align:center; line-height:2.15; max-width:380px; }
-.colophon-mark { color:var(--gold); font-size:1.1rem; margin-bottom:1.6rem; }
+.colophon { background:var(--bg-page); height:164mm; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%; padding:1.5rem; page-break-before:always; break-before:page; text-align:center; }
+.v-center { width:100%; text-align:center; }
+.colophon-text { font-family:'Amiri',serif; font-size:0.82rem; color:var(--ink-muted); text-align:center; line-height:2.1; max-width:360px; margin:0 auto; }
+.colophon-mark { color:var(--gold); font-size:1.1rem; margin-bottom:1.2rem; }
 
 </style>
 </head>
 <body>
-<section class="cover"><div class="v-center">
-<div class="cover-ornament">✦ ✦ ✦</div>
+<section class="cover">
+<img class="cover-art" src="covers/book1-arabic-cover.jpg" alt="" />
+<div class="cover-medallion">
+<div class="cover-ornament">✦</div>
 <h1 class="cover-title">جمهورية الخلايا</h1>
-<p class="cover-subtitle">The Republic of Cells</p>
 <div class="cover-line"></div>
-<p class="cover-author">د. محمد الفاضل</p>
-<p class="cover-author-en">Dr. Mohamed El Fadil</p>
 <p class="cover-quote">«لا أحد يعرف الحكاية كاملة.»</p>
-<p class="cover-edition">الطبعة الكاملة · الطبعة الأولى</p>
-</div></section>
+<p class="cover-author">د. محمد الفاضل</p>
+</div>
+</section>
 <section class="epigraph-page"><div class="v-center">
 <div class="epigraph-mark">"</div>
 <p class="epigraph-text">
