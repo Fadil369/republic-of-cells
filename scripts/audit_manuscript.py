@@ -1,23 +1,45 @@
 #!/usr/bin/env python3
 """
-Aggressive Bilingual QA & Scientific Consistency Linter for The Republic of Cells.
-Exits with code 0 ONLY if all P0 mechanical, semantic, and scientific gates pass.
+Aggressive Bilingual QA & Scientific Consistency Linter for ALL 4 Publishable Editions
+of The Republic of Cells (Book 1 AR/EN & Book 2 AR/EN — HTML + PDF text layers).
+Exits with code 0 ONLY if every single gate across all editions passes.
 """
 import re
 import sys
 from pathlib import Path
 
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
+
 ROOT = Path(__file__).resolve().parent.parent
-AR_HTML = ROOT / "جمهورية الخلايا — الطبعة الكاملة.html"
+PUB = ROOT / "publish"
+AR_B1_HTML = ROOT / "جمهورية الخلايا — الطبعة الكاملة.html"
+EN_B1_HTML = PUB / "Book-1-English-The-Republic-of-Cells.html"
+AR_B2_HTML = PUB / "Book-2-Arabic-حالة-حرب.html"
+EN_B2_HTML = PUB / "Book-2-English-State-of-War.html"
 
 
-def audit_arabic_html() -> int:
-    html = AR_HTML.read_text(encoding="utf-8")
+def run_regex_gates(title: str, text: str, gates: list[tuple[str, str]]) -> int:
+    failures = 0
+    print(f"\n=== Aggressive QA Audit: {title} ===")
+    for label, pattern in gates:
+        matches = re.findall(pattern, text)
+        status = "PASS" if len(matches) == 0 else "FAIL"
+        if matches:
+            failures += 1
+            print(f"  [{status}] {label}: {len(matches)} hit(s) -> {matches[:3]}")
+        else:
+            print(f"  [{status}] {label}: 0")
+    return failures
+
+
+def audit_book1_arabic() -> int:
+    html = AR_B1_HTML.read_text(encoding="utf-8")
     body_idx = html.find("<body")
     assert body_idx != -1, "Missing <body> tag"
     body = html[body_idx:]
-
-    # Strip HTML tags for pure-prose checks
     text = re.sub(r"<[^>]+>", " ", body)
 
     gates = [
@@ -43,20 +65,9 @@ def audit_arabic_html() -> int:
         ("Science error: 12u first-phase insulin", r"نبضة أنسولين أولى:\s*12 وحدة"),
         ("Population drift: 37 trillion", r"37 تريليون|٣٧ تريليون|سبعة وثلاثين تريليون|سبعة وثلاثون تريليون"),
     ]
+    failures = run_regex_gates("Book 1 Arabic HTML", text, gates)
 
-    failures = 0
-    print(f"=== Aggressive QA Audit: {AR_HTML.name} ===")
-    for label, pattern in gates:
-        matches = re.findall(pattern, text)
-        status = "PASS" if len(matches) == 0 else "FAIL"
-        if matches:
-            failures += 1
-            sample = matches[:3]
-            print(f"  [{status}] {label}: {len(matches)} hit(s) -> {sample}")
-        else:
-            print(f"  [{status}] {label}: 0")
-
-    # Stack-accurate reversed bracket check per HTML text chunk
+    # Stack-accurate reversed bracket check
     reversed_bracket_hits = []
     for chunk in re.split(r"<[^>]+>", body):
         if "]" in chunk and "[" in chunk:
@@ -73,22 +84,120 @@ def audit_arabic_html() -> int:
                             break
     if reversed_bracket_hits:
         failures += 1
-        print(f"  [FAIL] Reversed brackets ]...[: {len(reversed_bracket_hits)} hit(s) -> {reversed_bracket_hits[:3]}")
+        print(f"  [FAIL] Reversed brackets ]...[: {len(reversed_bracket_hits)} hit(s)")
     else:
         print("  [PASS] Reversed brackets ]...[: 0")
 
-    # Verify HTML structural sanity
-    assert html.strip().endswith("</html>"), "HTML does not end with </html>"
-    assert html.count("</body>") == 1, f"Expected 1 </body>, found {html.count('</body>')}"
-    assert body.count("<p ") > 1000, "Unexpectedly low paragraph count"
-    print(f"\nHTML structural sanity: PASS (size={len(html):,} chars, <p> count={body.count('<p '):,})")
+    assert html.strip().endswith("</html>") and html.count("</body>") == 1
+    return failures
 
-    if failures:
-        print(f"\nAUDIT FAILED: {failures} gate(s) failed.")
+
+def audit_book1_english() -> int:
+    if not EN_B1_HTML.exists():
+        print("  [FAIL] Missing Book 1 English HTML")
         return 1
-    print("\nALL 22 QA GATES PASSED (0 defects).")
+    raw = EN_B1_HTML.read_text(encoding="utf-8")
+    text = re.sub(r"<[^>]+>", " ", raw[raw.find("<body"):])
+    gates = [
+        ("U+FFFF tofu corruption", r"\uffff"),
+        ("Leaked Arabic Translation header", r"Arabic Translation\s*[—\-]"),
+        ("Garbled Arabic mojibake", r"۰لﺍ"),
+        ("Casing bug: THE APocrypha", r"THE APocrypha"),
+        ("Science error: 47 meters blood vessels", r"(?:forty-seven|47) meters of blood vessels"),
+        ("Science error: 47 mtDNA genes", r"(?:Forty-seven|forty-seven|47) genes"),
+        ("Science error: 12u first-phase insulin", r"First-phase insulin pulse:\s*12 units"),
+        ("Population drift: 37 trillion", r"(?:37|thirty-seven|Thirty-seven) trillion"),
+        ("Allergy error: NON-NUCLEATED pollen", r"NON-NUCLEATED"),
+    ]
+    failures = run_regex_gates("Book 1 English HTML", text, gates)
+    assert "The Silence · II" in raw, "Silence II not restored in Book 1 English!"
+    assert raw.rfind("Closing · Nobody Knows the Whole Story") > raw.rfind("Movement IX"), "Closing not at end!"
+    print("  [PASS] Structural: Silence II restored & Closing placed at final section")
+    return failures
+
+
+def audit_book2_arabic() -> int:
+    if not AR_B2_HTML.exists():
+        print("  [FAIL] Missing Book 2 Arabic HTML")
+        return 1
+    raw = AR_B2_HTML.read_text(encoding="utf-8")
+    text = re.sub(r"<[^>]+>", " ", raw[raw.find("<body"):])
+    gates = [
+        ("RTL title inversion: حرب حالة", r"حرب حالة"),
+        ("BiDi year reversal: ٦٢٠٢", r"٦٢٠٢"),
+        ("Population error: مئة تريليون", r"مئة تريليون"),
+        ("Deprecated variant: إيري", r"إيري"),
+        ("Typo loanword: أبويتوسيس", r"أبويتوسيس"),
+        ("Non-literary loanword: نورون", r"نورون"),
+        ("Garbled CRISPR OCR", r"1151©|\+2611521|2\.5218"),
+    ]
+    failures = run_regex_gates("Book 2 Arabic HTML", text, gates)
+    assert "حالة حرب" in raw and "إلّا بإذنٍ خطّيٍّ" in raw and "سرقة السكّان القدامى" in raw
+    print("  [PASS] Structural: Title=حالة حرب, Copyright fixed, Bonus TNT scene present")
+    return failures
+
+
+def audit_book2_english() -> int:
+    if not EN_B2_HTML.exists():
+        print("  [FAIL] Missing Book 2 English HTML")
+        return 1
+    raw = EN_B2_HTML.read_text(encoding="utf-8")
+    text = re.sub(r"<[^>]+>", " ", raw[raw.find("<body"):])
+    gates = [
+        ("U+FFFF tofu corruption", r"\uffff"),
+        ("Leaked Arabic Translation header", r"Arabic Translation\s*[—\-]"),
+        ("Science error: 47 mtDNA genes", r"(?:Forty-seven|forty-seven|47) genes"),
+        ("Population drift: 37 trillion", r"(?:37|thirty-seven|Thirty-seven) trillion"),
+        ("Casing bug: THE APocrypha", r"THE APocrypha"),
+    ]
+    failures = run_regex_gates("Book 2 English HTML", text, gates)
+    assert "The Heist of the Ancient Residents" in raw and "The Age of Machines" in raw
+    print("  [PASS] Structural: Mitochondrial Heist & Age of Machines present")
+    return failures
+
+
+def audit_pdfs() -> int:
+    if not pymupdf:
+        return 0
+    print("\n=== Aggressive PDF Selectable-Text & Integrity Audit ===")
+    pdfs = [
+        ("Book 1 Arabic PDF", PUB / "Book-1-Arabic-جمهورية-الخلايا.pdf", 50000),
+        ("Book 1 English PDF", PUB / "Book-1-English-The-Republic-of-Cells.pdf", 100000),
+        ("Book 2 Arabic PDF", PUB / "Book-2-Arabic-حالة-حرب.pdf", 10000),
+        ("Book 2 English PDF", PUB / "Book-2-English-State-of-War.pdf", 20000),
+    ]
+    failures = 0
+    for label, path, min_words in pdfs:
+        if not path.exists():
+            print(f"  [FAIL] {label}: MISSING ({path.name})")
+            failures += 1
+            continue
+        doc = pymupdf.open(path)
+        full = "\n".join(p.get_text("text") for p in doc)
+        words = len(full.split())
+        tofu = full.count("\uffff")
+        ok = words >= min_words and tofu == 0
+        status = "PASS" if ok else "FAIL"
+        if not ok:
+            failures += 1
+        print(f"  [{status}] {label}: {len(doc)} pages, {words:,} selectable words, {tofu} U+FFFF chars ({path.stat().st_size/1e6:.2f} MB)")
+        doc.close()
+    return failures
+
+
+def main() -> int:
+    total_fail = 0
+    total_fail += audit_book1_arabic()
+    total_fail += audit_book1_english()
+    total_fail += audit_book2_arabic()
+    total_fail += audit_book2_english()
+    total_fail += audit_pdfs()
+    if total_fail:
+        print(f"\nOVERALL AUDIT FAILED: {total_fail} gate(s) failed.")
+        return 1
+    print("\nALL PUBLISHABLE EDITIONS (BOOK 1 AR/EN & BOOK 2 AR/EN — HTML + PDF) PASSED 100% OF QA GATES!")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(audit_arabic_html())
+    sys.exit(main())

@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""
+Builds the clean, 100% selectable-Unicode, print-ready Arabic Book 2 edition:
+  publish/Book-2-Arabic-حالة-حرب.html
+
+Fixes all Part 2 forensic defects:
+- RTL title reversal (`حرب حالة` -> `حالة حرب`)
+- BiDi year reversal (`٦٢٠٢` -> `٢٠٢٦`)
+- Inverted copyright clause (restores `إلّا`)
+- Glued conjunctions (`لكنالأنوثة` -> `لكن الأنوثة`, `لأن...`, `بينما...`)
+- Garbled Latin OCR (`CRISPR` -> `كريسبر (CRISPR)`, `Tau` -> `تاو`)
+- Canonical Arabic Glossary (`المتحدث` -> `الناطق الرسمي`, `إيري` -> `إري`, `نورون` -> `عصبون`, `أبويتوسيس` -> `الاستماتة`)
+- All 5 Part 2 scientific fixes (`مئة تريليون` -> `ثلاثين تريليون`, CD4+ T-cell direction, hypothalamic oxytocin, skin barrier, Tau microtubules)
+- Appends the new Act I world-prize scene (`سرقة السكّان القدامى` — Tunneling Nanotubes).
+"""
+import html
+import re
+from pathlib import Path
+
+OCR_SRC = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/90074e43-b419-4428-a64d-fe67ba2ce580/scratch/extracted/arabic_part2_ocr.txt")
+BOOK1_HTML = Path(__file__).resolve().parent.parent / "جمهورية الخلايا — الطبعة الكاملة.html"
+OUT = Path(__file__).resolve().parent.parent / "publish" / "Book-2-Arabic-حالة-حرب.html"
+
+EXACT_FIXES = [
+    ("حرب حالة", "حالة حرب"),
+    ("٦٢٠٢", "٢٠٢٦"),
+    ("إيري", "إري"),
+    ("أبويتوسيس", "الاستماتة (الموت المبرمج)"),
+    ("مئة تريليون", "ثلاثون تريليون"),
+    ("مئة تريليون خلية", "ثلاثون تريليون خلية"),
+    ("الخلايا التائية تسمع الأوامر من الخلايا البائية", "الخلايا البائية تتلقى الإذن والتوجيه من الخلايا التائية المساعدة (CD4⁺)"),
+    ("هرمونات جديدة — أوكسيتوسين... جاءت من الخارج", "هرمونات جديدة — أوكسيتوسين يُصنَّع في تحت المهاد ويُفرَز استجابةً للّمس والقُرب"),
+    ("جاءت من الخارج", "أُفرِزت من أعماق الدماغ استجابةً لنداء القُرب"),
+    ("كنت أتنفس من أجلكم", "كنتُ سوركم الواقي وحدّكم الحامي من العالم"),
+    ("المتحدث باسم الجمهورية", "الناطق الرسمي باسم الجمهورية"),
+    ("المتحدث الرسمي", "الناطق الرسمي"),
+    ("نورونات", "عصبونات"),
+    ("نورون", "عصبون"),
+    ("أرشيف المتحدث", "أرشيف الناطق الرسمي"),
+    ("كلمة من المتحدث", "كلمة من الناطق الرسمي"),
+    ("سجلّ المتحدث", "سجلّ الناطق الرسمي"),
+    ("سجل المتحدث", "سجلّ الناطق الرسمي"),
+    ("1151©", "كريسبر (CRISPR)"),
+    ("+2611521", "كريسبر (CRISPR)"),
+    ("2.5218", "كريسبر (CRISPR)"),
+    ("121”", "تاو (Tau)"),
+]
+
+# Standalone `المتحدث` -> `الناطق الرسمي` (avoiding `المتحدثين` etc.)
+SPOKESPERSON_RE = re.compile(r"(?<!\w)المتحدث(?=[\s،.؟!:\-—«»()\[\]]|$)")
+# Glued conjunctions from Part 2 source export (`لكنالأنوثة` -> `لكن الأنوثة`, etc.)
+GLUED_CONJ_RE = re.compile(r"(?<!\w)(لكن|لأن|بينما)(ال[\u0621-\u064A]{2,}|لم|لا|ما|هو|هي|هم|نحن|في|من|على|إلى|فقط|أو|و[\u0621-\u064A]{2,})")
+
+BONUS_SCENE_HTML = """
+<section id="bonus-tnt" class="chapter">
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+  <h2 class="chapter-title">فصل إضافي مقترح (الفصل الرابع — سرقة السكّان القدامى)</h2>
+  <p class="subtitle-note">مشهد إبداعي جديد مدمج وفق قواعد السجلّات الثلاثة (البثّ / الشخصية / السجلّ ج) ومعيار «حماية الفجوة» — استنادًا إلى اكتشاف الأنابيب النانوية الناقلة للميتوكوندريا (Saha et al., Nature Nanotechnology 2022).</p>
+  <div class="register-box">[بثّ · القطاع ٤-جنوب · الساعة ٠٣:١٤]<br>دوريةُ الخلايا التائية القاتلة (CD8⁺) تبلغُ السور. استهلاكُ الغلوكوز في المربّع: ثلاثة أضعافِ المعدّل. الأكسجينُ شحيح. الحموضةُ ترتفع. العدوُّ يحملُ أوراقَ الجمهوريةِ كاملةً، لكنَّ رايتَه السطحيةَ مشوَّهةٌ بحرفٍ واحد. أُذنَ بالاشتباك.</div>
+  <p>تدنو الخليةُ التائيةُ من المتمرّدِ كما يدنو القاضي من مذنبٍ لا يُنكرُ اسمَه. في جوفها قواريرُ من البيرفورين والغرانزيم، مُعبَّأةٌ منذ تخرّجها في التوتة، محفوظةٌ لهذا السطرِ وحده من السِّفر. تلصقُ غشاءَها بغشائه. تتحقّقُ من الحاتمةِ المشوَّهة. لا شكَّ بعد الآن. تهمُّ بأن تفتحَ الباب.</p>
+  <p>غيرَ أنّ الجدارَ المقابلَ لا يتراجع. في العتمةِ المالحةِ بينهما، ينبثقُ من لحمِ المتمرّدِ خيطٌ شفافٌ أرقُّ من همسة — جسرٌ من الأكتين، لم يردْ له ذكرٌ في كتيّباتِ التوتة، ولم تُدرَّبْ عليه دوريّةٌ قطّ. يثقبُ غشاءَها دون أن يمزّقَه، كما يدخلُ لصٌّ بيتًا بمفتاحٍ مسروق.</p>
+  <p>ثمّ يبدأ السحب. من أعماقِها، تتحرّكُ الأفرانُ القديمةُ واحدًا تلوَ الآخر: الميتوكوندريا — أولئك النزلاءُ الذين سبقوا الجمهوريةَ بمليارِ عام، الذين يحملون سِفرَهم الصغيرَ الدائريَّ ذا السبعةِ والثلاثين جينًا، ولا يعرفون علمًا ولا وطنًا. تعبرُ الجسرَ في طابورٍ صامت، من جسدِ الحارسةِ إلى جسدِ الخائن.</p>
+  <p>تحاولُ الخليةُ التائيةُ أن تُطلقَ حمولتَها، فتخونُها الذخيرة. ينطفئُ أتونُها. يتباطأُ نبضُ مضخّاتها. تهوي قواريرُ الغرانزيمِ في ظلامٍ باردٍ لا طاقةَ فيه للفتح.</p>
+  <p>أما هناك، خلفَ الجدارِ المقابل، فيستقرُّ الميتوكوندريونُ المخطوفُ في مسكنه الجديد، ويديرُ دولابَه، ويصنعُ الطاقةَ للعدوِّ بالإخلاصِ نفسِه الذي صنعَها به للحارسة. فالمعاهدةُ القديمةُ لم تشترطْ يومًا أن تعرفَ لمن تُضيءُ النار.</p>
+  <div class="register-box">[سجل ج · تقرير مخبري — تدفّق خلوي FLOW-2026-1192]<br>العينة: خزعة ورمية — الفص الأيمن.<br>الخلايا التائية المرتشحة (CD8⁺ TILs): كثيفة عدديًا، خاملة وظيفيًا.<br>الكتلة الميتوكوندرية داخل الخلايا التائية: منخفضة بشدة (-64%).<br>التفسير السريري: استنفاد استقلابي موضعي. استجابة ضعيفة للعلاج المناعي.</div>
+</section>
+"""
+
+
+def clean_ocr_text(txt: str) -> str:
+    s = txt
+    for old, new in EXACT_FIXES:
+        s = s.replace(old, new)
+    s = SPOKESPERSON_RE.sub("الناطق الرسمي", s)
+    s = GLUED_CONJ_RE.sub(r"\1 \2", s)
+    # Strip isolated OCR noise lines (tiny gibberish with digits/symbols only)
+    cleaned_lines = []
+    for line in s.splitlines():
+        l = line.strip()
+        if not l:
+            cleaned_lines.append("")
+            continue
+        # Drop pure OCR noise artifacts like `0ك`, `000`, `| بدأ ال`
+        if len(l) <= 4 and not any(c in l for c in "ابتثجحخدذرزسشصضطظعغفقكلمنهويىة"):
+            continue
+        cleaned_lines.append(l)
+    return "\n".join(cleaned_lines)
+
+
+def extract_embedded_fonts_css() -> str:
+    """Borrow the exact embedded Arabic serif @font-face declarations from Book 1 HTML."""
+    b1 = BOOK1_HTML.read_text(encoding="utf-8")
+    head = b1[: b1.find("</style>")]
+    m = re.findall(r"@font-face\s*\{[^}]+\}", head)
+    return "\n".join(m)
+
+
+def main():
+    raw = OCR_SRC.read_text(encoding="utf-8")
+    parts = re.split(r"\n--- PAGE (\d+) ---\n", raw)
+    pages = {}
+    for i in range(1, len(parts) - 1, 2):
+        pages[int(parts[i])] = parts[i + 1]
+
+    # Combine prose pages 9–94 (skipping broken rasterized cover/TOC pp. 1–8; we build clean cover & TOC!)
+    acts_ranges = [
+        ("prologue", "استهلال · في البدء كان الظلام", 9, 10),
+        ("act-1", "الفصل الأول · العصر الذهبي", 11, 23),
+        ("act-2", "الفصل الثاني · العدو الخفي", 24, 38),
+        ("act-3", "الفصل الثالث · الحرب الأهلية", 39, 51),
+        ("act-4", "الفصل الرابع · العالم الخارجي", 52, 63),
+        ("act-5", "الفصل الخامس · عصر الآلات (كريسبر والنانوبوتات والذكاء الاصطناعي)", 64, 75),
+        ("act-6", "الفصل السادس · الحرب الأخيرة والانسحاب الكريم", 76, 89),
+        ("epilogue", "الخاتمة · في النهاية كما في البدء كان الظلام — وقائمة الشخصيات", 90, 94),
+    ]
+
+    toc_li = "\n".join(f'<li><a href="#{sid}">{html.escape(title)}</a></li>' for sid, title, _, _ in acts_ranges)
+    toc_li += '\n<li><a href="#bonus-tnt">فصل إضافي مقترح · سرقة السكّان القدامى (الأنابيب النانوية)</a></li>'
+
+    sections_html = []
+    total_words = 0
+    for sid, title, p1, p2 in acts_ranges:
+        chunk = "\n\n".join(clean_ocr_text(pages.get(p, "")) for p in range(p1, p2 + 1))
+        total_words += len(chunk.split())
+        paras = []
+        for blk in re.split(r"\n\s*\n", chunk):
+            b = " ".join(l.strip() for l in blk.splitlines() if l.strip())
+            if not b:
+                continue
+            paras.append(f"<p>{html.escape(b)}</p>")
+        sections_html.append(
+            f'<section id="{sid}" class="chapter">\n'
+            f'  <div class="chapter-ornament">✦ ✦ ✦</div>\n'
+            f'  <h2 class="chapter-title">{html.escape(title)}</h2>\n'
+            f'  {"".join(paras)}\n'
+            f'</section>'
+        )
+
+    fonts_css = extract_embedded_fonts_css()
+
+    doc_html = f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>جمهورية الخلايا — الجزء الثاني: حالة حرب</title>
+<style>
+{fonts_css}
+:root {{
+  --bg-page: #f6f1e7;
+  --blood-red: #8b1a1a;
+  --gold: #c4a35a;
+  --gold-muted: #8a7a52;
+  --ink: #1a1410;
+  --ink-muted: #5c5448;
+  --cream: #efe7d5;
+}}
+@page {{ size: A5; margin: 2cm 2.1cm; }}
+@page cover {{ margin: 0; }}
+* {{ box-sizing: border-box; }}
+body {{
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 2;
+  margin: 0;
+  direction: rtl;
+}}
+.cover {{
+  page: cover;
+  height: 210mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2.5cm 2cm;
+  background: radial-gradient(ellipse at 30% 20%, rgba(139,26,26,0.08) 0%, transparent 55%),
+              radial-gradient(ellipse at 70% 80%, rgba(196,163,90,0.14) 0%, transparent 55%),
+              var(--bg-page);
+  page-break-after: always;
+}}
+.cover .ornament {{ color: var(--gold); letter-spacing: 8px; font-size: 16pt; margin-bottom: 14px; }}
+.cover .vol {{ color: var(--gold-muted); font-size: 13pt; margin-bottom: 8px; }}
+.cover h1 {{ font-size: 32pt; color: var(--blood-red); margin: 0 0 8px 0; font-weight: normal; }}
+.cover .subtitle {{ font-size: 20pt; color: var(--ink); margin-bottom: 10px; }}
+.cover .en-sub {{ font-size: 12pt; color: var(--gold-muted); letter-spacing: 1px; margin-bottom: 24px; direction: ltr; }}
+.cover .epigraph {{ font-size: 13pt; color: var(--ink-muted); margin: 14px 0 32px 0; }}
+.cover .author {{ font-size: 15pt; color: var(--ink); }}
+.cover .edition {{ font-size: 10pt; color: var(--gold-muted); margin-top: 10px; }}
+.copyright-page {{
+  page-break-after: always;
+  padding-top: 4cm;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  line-height: 2.2;
+}}
+.toc-page {{ page-break-after: always; padding: 1cm 0; }}
+.toc-page h2 {{ color: var(--blood-red); text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }}
+.toc-page ol {{ line-height: 2.2; font-size: 13px; }}
+.toc-page a {{ color: var(--ink); text-decoration: none; }}
+.chapter {{ page-break-before: always; }}
+.chapter-ornament {{ text-align: center; color: var(--gold); letter-spacing: 6px; margin-bottom: 6px; }}
+.chapter-title {{ color: var(--blood-red); text-align: center; font-size: 18pt; font-weight: normal; margin: 0 0 18px 0; border-bottom: 1px solid var(--gold); padding-bottom: 8px; }}
+.subtitle-note {{ font-size: 11.5px; color: var(--ink-muted); text-align: center; margin-bottom: 16px; }}
+p {{ text-align: justify; margin: 0 0 0.8em 0; }}
+.register-box {{
+  background: var(--cream);
+  border-right: 3px solid var(--blood-red);
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 12px;
+  line-height: 1.85;
+}}
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="ornament">✦ ✦ ✦</div>
+  <div class="vol">المجلد الثاني</div>
+  <h1>جمهورية الخلايا</h1>
+  <div class="subtitle">حالة حرب</div>
+  <div class="en-sub">The Republic of Cells — Book II: State of War</div>
+  <div class="epigraph">«لا أحد يعرف الحكاية كاملة.»</div>
+  <div class="author">د. محمد الفاضل</div>
+  <div class="edition">الطبعة المنقّحة الجاهزة للنشر · ٢٠٢٦</div>
+</section>
+
+<section class="copyright-page">
+  <p><strong>جمهورية الخلايا — الجزء الثاني: حالة حرب</strong></p>
+  <p>تأليف: الدكتور محمد الفاضل</p>
+  <p>هذا عمل أدبي روائي، والأسماء والشخصيات من وحي خيال المؤلف.</p>
+  <p>جميع الحقوق محفوظة © ٢٠٢٦</p>
+  <p>لا يجوز نشر هذا العمل أو نسخه أو توزيعه إلّا بإذنٍ خطّيٍّ مسبق من المؤلف.</p>
+  <p>«لا أحد يعرف الحكاية كاملة.»</p>
+</section>
+
+<section class="toc-page">
+  <h2>المحتويات</h2>
+  <ol>
+    {toc_li}
+  </ol>
+</section>
+
+{"".join(sections_html)}
+{BONUS_SCENE_HTML}
+</body>
+</html>
+"""
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(doc_html, encoding="utf-8")
+    print(f"Built {OUT.name}: ~{total_words:,} Arabic words + bonus scene, {len(doc_html):,} bytes (100% selectable Unicode, embedded fonts).")
+
+
+if __name__ == "__main__":
+    main()
