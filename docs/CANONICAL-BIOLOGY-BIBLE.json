@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "title": "The Republic of Cells — Canonical Biology & Genomics Bible",
+  "purpose": "Single source of truth for all quantitative biological, immunological, physiological, and genomic facts across Book 1 (The Republic of Cells) and Book 2 (State of War), in both Arabic and English.",
+  "constants": {
+    "human_cell_count": {
+      "value": "~30 trillion human cells (~25 trillion erythrocytes)",
+      "arabic": "نحو ثلاثين تريليون خلية بشرية",
+      "deprecated_values": ["37 trillion", "100 trillion", "٣٧ تريليون", "مئة تريليون"],
+      "citation": "Sender, Fuchs & Milo, PLoS Biology 2016 (PMID: 27541692)"
+    },
+    "microbiome_cell_count": {
+      "value": "~38 trillion bacteria (colonization begins at birth; sterile womb)",
+      "arabic": "نحو ثمانية وثلاثين تريليون بكتيريا (يبدأ الاستيطان عند الولادة)",
+      "deprecated_values": ["embryonic microbiome", "ميكروبيوم جنيني"],
+      "citation": "Sender et al., PLoS Biology 2016; Kennedy et al., Nature 2023 (PMID: 36697862)"
+    },
+    "vascular_tree_length": {
+      "value": "~9,000–19,000 km (tens of thousands of kilometers)",
+      "arabic": "عشرات الآلاف من الكيلومترات من الأوعية الدموية",
+      "deprecated_values": ["47 meters", "سبعة وأربعين متراً", "47 متراً"],
+      "citation": "Poole et al., Microcirculation 2021 (PMID: 33404124)"
+    },
+    "human_adult_bones": {
+      "value": "206 bones",
+      "arabic": "مئتان وستة عظام",
+      "deprecated_values": ["106 bones", "مئة وستة عظام"],
+      "citation": "Standard human osteology"
+    },
+    "mitochondrial_genome": {
+      "value": "16,569 bp circular DNA, 37 genes (13 OXPHOS protein-coding, 22 tRNA, 2 rRNA); UGA = Trp",
+      "arabic": "سبعة وثلاثون جينًا (13 للفسفرة التأكسدية، 22 tRNA، 2 rRNA)",
+      "deprecated_values": ["47 genes", "سبعة وأربعون جيناً", "47 جين"],
+      "citation": "Anderson et al., Nature 1981 (PMID: 7219534)"
+    },
+    "erythrocyte": {
+      "lifespan_days": 120,
+      "circuits_total": "~250,000 (~2,000/day)",
+      "hemoglobin_per_cell": "~270 million",
+      "iron_atoms_per_hemoglobin": 4,
+      "iron_atoms_per_cell": "~1.08 billion",
+      "bilirubin_conjugation_site": "Liver hepatocyte (UGT1A1); spleen macrophages produce unconjugated bilirubin bound to albumin",
+      "self_signal": "CD47 ('don't eat me') read by macrophage SIRPα",
+      "citation": "Standard hematology"
+    },
+    "platelet": {
+      "lifespan_days": "7–10",
+      "circuits_per_day": "~2,000 (4,000–6,000 over 2–3 days)",
+      "coagulation_factor_vii": {
+        "binding_partner": "Tissue Factor (TF / Factor III), NOT collagen",
+        "half_life_hours": "3–6 hours (shortest clotting factor)",
+        "inhibitors": ["TFPI", "Antithrombin"]
+      },
+      "citation": "Hoffman & Monroe, Thromb Haemost 2001"
+    },
+    "neutrophil": {
+      "daily_production": "~100 billion/day",
+      "lifespan": "6–12 hours in blood; 1–5 days in tissue",
+      "mechanisms": ["respiratory burst (NADPH oxidase)", "suicidal & vital NETosis"],
+      "citation": "Pillay et al., Blood 2010; Brinkmann et al., Science 2004"
+    },
+    "macrophage_and_immunity": {
+      "self_inspection": "CD47/SIRPα and Pattern Recognition Receptors (TLRs); presents MHC-II to CD4+ T cells (CD8+ T cells and NK cells inspect MHC-I)",
+      "memory_mechanism": "Trained Innate Immunity (epigenetic histone marks H3K4me1/H3K27ac) + embryonic yolk-sac self-renewal",
+      "t_b_hierarchy": "CD4+ Helper T cells license and direct B cells via CD40L/cytokines (never B cells commanding T cells)",
+      "allergy_type_i": "IgE cross-linking on mast cell FcεRI (mature pollen IS nucleated)",
+      "citation": "Netea et al., Science 2016; Gomez Perdiguero et al., Nature 2015"
+    },
+    "neurotransmitters_and_hormones": {
+      "mesolimbic_dopamine_origin": "Ventral Tegmental Area (VTA) in midbrain -> nucleus accumbens; encodes Reward Prediction Error (Schultz, Science 1997)",
+      "serotonin": "90–95% gut (TPH1, CANNOT cross BBB); ~5% brain (raphe nuclei, TPH2)",
+      "oxytocin": "Endogenous hypothalamic (PVN/SON) synthesis, posterior pituitary release (never from outside body)",
+      "first_phase_breakfast_insulin_units": "0.5–1.5 units (canonical: 1.2 units; NOT 12 units)",
+      "erythropoietin_source": "Renal peritubular interstitial cells (HIF-2α; 2019 Nobel Prize), NOT peripheral macrophages"
+    },
+    "oncology_and_frontier_genomics": {
+      "tp53_ihc_rule": "Missense mutation (e.g., R175H) -> >80% diffuse nuclear overexpression; frameshift deletion -> null (0%) IHC pattern",
+      "tnt_mitochondrial_transfer": "Cancer cells siphon mitochondria from CD8+ T cells via actin tunneling nanotubes (Saha et al., Nature Nanotechnology 2022, PMID: 34795441)",
+      "maternal_fetal_microchimerism": "Fetal stem cells engraft in maternal heart/brain for decades (Bianchi PNAS 1996; Chan PLoS ONE 2012)",
+      "herv_syncytin_1": "ERVW-1 (7q21.2) — domesticated retroviral envelope gene essential for human placenta (Mi et al., Nature 2000)",
+      "neuronal_line1_mosaicism": "Somatic LINE-1 retrotransposition & unique SNVs across healthy cortical neurons (Coufal Nature 2009; Lodato Science 2015)",
+      "tau_protein": "MAPT stabilizes neuronal microtubules; hyperphosphorylation forms neurofibrillary tangles impairing axonal transport"
+    }
+  }
+}
