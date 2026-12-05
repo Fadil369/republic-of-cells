@@ -239,7 +239,71 @@ EXACT_REPLACEMENTS = [
         "القلب توقّف. الرئتان توقّفتا. الدماغ توقّف. المتحدث توقّف. الجمهورية توقّفت.",
         "توقّفَ القلب، وهدأتِ الرئتان، وخمدَ الدماغ، وسكتَ الناطقُ الرسميّ، وانطفأتِ الجمهورية.",
     ),
+    # --- Page 21 & Systemic Gas-Exchange ("البورصة" -> "التبادل الغازي") & O₂ fixes ---
+    ("سجلّ البورصة:", "سجلّ التبادل الغازي:"),
+    ("أبلغوا البورصة.", "أبلغوا ساحة التبادل الغازي."),
+    ("البورصة واسعة.", "ساحة التبادل الغازي واسعة."),
+    ("بعيدًا عن البورصة", "بعيدًا عن ساحة التبادل الغازي"),
+    ("سيعبر البورصة", "سيعبر ساحة التبادل الغازي"),
+    ("البورصة.", "ساحة التبادل الغازي."),
+    ("الحمولة: O )جزيئي، ثنائي الذرة(.", "الحمولة: O₂ (جزيئي، ثنائي الذرة)."),
+    ("الحمولة: O (جزيئي، ثنائي الذرة).", "الحمولة: O₂ (جزيئي، ثنائي الذرة)."),
+    ("1.02 مليار جزيء O لكل خلية", "1.08 مليار جزيء O₂ لكل خلية"),
+    ("الحمي تعمل", "الحُمّى تعمل"),
+    # --- Reversed Eastern Arabic Decimals & Percentages (BiDi PDF export flips) ---
+    ("٢٫٩٩٪", "٩٩٫٢٪"),
+    ("٧٫٨٩٪", "٩٨٫٧٪"),
+    ("٣٫٠ ثانية", "٠٫٣ ثانية"),
+    ("٠٤.٢ درجة مئوية", "٤٠٫٢ درجة مئوية"),
+    ("٢١.٤٪", "١٢٫٤٪"),
+    ("٩٣.٥، ٩٣، ٨٣.٥، ٨٣، ٧٣.٨، ٧٣.٥، ٧٣.", "٣٩٫٥، ٣٩، ٣٨٫٥، ٣٨، ٣٧٫٨، ٣٧٫٥، ٣٧."),
+    ("٠.١٠-٠.١٪", "٠٫٠١–٠٫١٪"),
+    ("٠٦-٠٨٪", "٦٠–٨٠٪"),
+    ("٠٤-٠٦٪", "٤٠–٦٠٪"),
+    ("٠٣-٠٤٪", "٣٠–٤٠٪"),
+    ("٥٦-٨٧٪", "٦٥–٧٨٪"),
+    ("كثافة الكولاجين: ٠٦٪", "كثافة الكولاجين: ٦٠٪"),
+    ("تحلل البروتينات عند ٨٧٪", "تحلل البروتينات عند ٧٨٪"),
+    ("انحراف الإيبيتوب ٥١٪", "انحراف الإيبيتوب ١٥٪"),
+    ("المغذيات حوالي ٠٧٪", "المغذيات حوالي ٧٠٪"),
+    ("المعدّل الأيضيّ: -٥١٪", "المعدّل الأيضيّ: -١٥٪"),
+    ("عند الاستيقاظ: ٥٦٪", "عند الاستيقاظ: ٦٥٪"),
 ]
+
+
+def flip_reversed_pair(s: str, open_ch: str, close_ch: str) -> str:
+    """Stack-safe flipper for BiDi-reversed delimiters like )text( or »text«."""
+    if open_ch not in s or close_ch not in s:
+        return s
+    out = []
+    i = 0
+    n = len(s)
+    depth = 0
+    while i < n:
+        ch = s[i]
+        if ch == open_ch:
+            depth += 1
+            out.append(ch)
+            i += 1
+        elif ch == close_ch:
+            if depth > 0:
+                depth -= 1
+                out.append(ch)
+                i += 1
+            else:
+                nxt_open = s.find(open_ch, i + 1)
+                nxt_close = s.find(close_ch, i + 1)
+                if nxt_open != -1 and (nxt_close == -1 or nxt_open < nxt_close):
+                    inner = s[i + 1 : nxt_open]
+                    out.append(open_ch + inner + close_ch)
+                    i = nxt_open + 1
+                else:
+                    out.append(ch)
+                    i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
 
 
 def clean_text_node(text: str, in_dopamine_ch: bool = False) -> str:
@@ -271,6 +335,14 @@ def clean_text_node(text: str, in_dopamine_ch: bool = False) -> str:
     s = re.sub(r"\bالمتحد([\u064B-\u0652]?)(?=[\s،.؟!:\-—«»()\[\]]|$)", r"الناطق\1", s)
     s = re.sub(r"\bوالمتحد([\u064B-\u0652]?)(?=[\s،.؟!:\-—«»()\[\]]|$)", r"والناطق\1", s)
     s = re.sub(r"\bللمتحد([\u064B-\u0652]?)(?=[\s،.؟!:\-—«»()\[\]]|$)", r"للناطق\1", s)
+
+    # 6b. Fix BiDi-reversed parentheses `)text(` -> `(text)` and guillemets `»text«` -> `«text»` (2 passes for nested)
+    for _ in range(2):
+        s = flip_reversed_pair(s, "(", ")")
+        s = flip_reversed_pair(s, "«", "»")
+
+    # 6c. Fix BiDi-flipped Western percentages `%15` -> `15%`
+    s = re.sub(r"%(\d+(?:\.\d+)?)", r"\1%", s)
 
     # 7. Fix genuinely reversed brackets `]text[` -> `[text]` (stack-safe: never touches `[a] [b]`)
     if "]" in s and "[" in s:

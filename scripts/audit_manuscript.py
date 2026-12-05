@@ -64,29 +64,38 @@ def audit_book1_arabic() -> int:
         ("Science error: 47 mtDNA genes", r"سبعة وأربعون جين|سبعة وأربعين جين|47 جين"),
         ("Science error: 12u first-phase insulin", r"نبضة أنسولين أولى:\s*12 وحدة"),
         ("Population drift: 37 trillion", r"37 تريليون|٣٧ تريليون|سبعة وثلاثين تريليون|سبعة وثلاثون تريليون"),
+        ("Mistranslation: البورصة (Stock Exchange)", r"بورصة"),
+        ("Bare O instead of O₂", r"(?:الحمولة|جزيء):\s*O\b|جزيء O لكل"),
+        ("Reversed Arabic decimals (٧٫٨٩/٢٫٩٩/٠٤.٢/٩٣.٥)", r"٧٫٨٩٪|٢٫٩٩٪|٠٤\.٢|٩٣\.٥|٣٫٠ ثانية"),
+        ("Flipped Western %N", r"%[0-9]+(?:\.[0-9]+)?"),
     ]
     failures = run_regex_gates("Book 1 Arabic HTML", text, gates)
 
-    # Stack-accurate reversed bracket check
-    reversed_bracket_hits = []
-    for chunk in re.split(r"<[^>]+>", body):
-        if "]" in chunk and "[" in chunk:
-            depth = 0
-            for idx, ch in enumerate(chunk):
-                if ch == "[":
-                    depth += 1
-                elif ch == "]":
-                    if depth > 0:
-                        depth -= 1
-                    else:
-                        if "[" in chunk[idx + 1 :]:
-                            reversed_bracket_hits.append(chunk[idx : idx + 35])
-                            break
-    if reversed_bracket_hits:
-        failures += 1
-        print(f"  [FAIL] Reversed brackets ]...[: {len(reversed_bracket_hits)} hit(s)")
-    else:
-        print("  [PASS] Reversed brackets ]...[: 0")
+    # Stack-accurate reversed delimiter checks (brackets, parentheses, guillemets)
+    for label, o_ch, c_ch in [
+        ("Reversed brackets ]...[", "[", "]"),
+        ("Reversed parentheses )...(", "(", ")"),
+        ("Reversed guillemets »...«", "«", "»"),
+    ]:
+        hits = []
+        for chunk in re.split(r"<[^>]+>", body):
+            if c_ch in chunk and o_ch in chunk:
+                depth = 0
+                for idx, ch in enumerate(chunk):
+                    if ch == o_ch:
+                        depth += 1
+                    elif ch == c_ch:
+                        if depth > 0:
+                            depth -= 1
+                        else:
+                            if o_ch in chunk[idx + 1 :]:
+                                hits.append(chunk[idx : idx + 35])
+                                break
+        if hits:
+            failures += 1
+            print(f"  [FAIL] {label}: {len(hits)} hit(s) -> {hits[:3]}")
+        else:
+            print(f"  [PASS] {label}: 0")
 
     assert html.strip().endswith("</html>") and html.count("</body>") == 1
     return failures

@@ -67,12 +67,59 @@ BONUS_SCENE_HTML = """
 """
 
 
+ALLOWED_LATIN = {
+    "CRISPR", "Tau", "CD4", "CD8", "TILs", "FLOW", "ATP", "DNA", "RNA", "VTA", "AI", "O2", "CO2",
+}
+
+
+def _flip_pair(s: str, o: str, c: str) -> str:
+    if o not in s or c not in s:
+        return s
+    out, i, n, depth = [], 0, len(s), 0
+    while i < n:
+        ch = s[i]
+        if ch == o:
+            depth += 1
+            out.append(ch)
+            i += 1
+        elif ch == c:
+            if depth > 0:
+                depth -= 1
+                out.append(ch)
+                i += 1
+            else:
+                no, nc = s.find(o, i + 1), s.find(c, i + 1)
+                if no != -1 and (nc == -1 or no < nc):
+                    out.append(o + s[i + 1 : no] + c)
+                    i = no + 1
+                else:
+                    out.append(ch)
+                    i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
 def clean_ocr_text(txt: str) -> str:
     s = txt
     for old, new in EXACT_FIXES:
         s = s.replace(old, new)
     s = SPOKESPERSON_RE.sub("الناطق الرسمي", s)
     s = GLUED_CONJ_RE.sub(r"\1 \2", s)
+    # Strip stray BiDi control marks & Latin OCR noise words not in scientific whitelist
+    s = s.replace("\u200e", "").replace("\u200f", "")
+    s = re.sub(
+        r"\(?([A-Za-z][A-Za-z0-9'\-]{0,14})\)?",
+        lambda m: m.group(0) if m.group(1) in ALLOWED_LATIN else "",
+        s,
+    )
+    # Fix reversed parens & guillemets
+    s = _flip_pair(s, "(", ")")
+    s = _flip_pair(s, "«", "»")
+    # Clean empty parens or double spaces left by OCR noise removal
+    s = re.sub(r"\(\s*\)", "", s)
+    s = re.sub(r" {2,}", " ", s)
     # Strip isolated OCR noise lines (tiny gibberish with digits/symbols only)
     cleaned_lines = []
     for line in s.splitlines():
