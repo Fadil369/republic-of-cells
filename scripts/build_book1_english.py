@@ -95,9 +95,13 @@ def clean_page_text(txt: str, in_dopamine: bool = False) -> str:
         if not s:
             lines.append("")
             continue
-        # Drop pure page numbers and PDF running headers
-        if RUNNING_HDR_RE.match(s):
+        # Drop pure page numbers and PDF running headers (including frozen headers without page numbers)
+        if RUNNING_HDR_RE.match(s) or s in ("Chapter 9f — The Mission", "Chapter 7f — The Immune Response"):
             continue
+        if s.startswith("Chapter 9f — The Mission "):
+            s = s[len("Chapter 9f — The Mission "):].strip()
+        if s.startswith("Chapter 7f — The Immune Response "):
+            s = s[len("Chapter 7f — The Immune Response "):].strip()
         # Drop orphaned sub-TOC lines
         if s in ("Table of Contents", "Chapters included:", "# THE REPUBLIC OF CELLS"):
             continue
